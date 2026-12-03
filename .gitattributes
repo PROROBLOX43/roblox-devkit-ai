@@ -1,0 +1,4 @@
+# Count the example games in GitHub's language stats (Linguist skips examples/ by default).
+examples/** linguist-documentation=false
+mcp/tests/fixtures/** linguist-vendored=false
+*.luau linguist-language=Luau
