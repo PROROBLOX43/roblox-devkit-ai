@@ -1,0 +1,11 @@
+{
+  "name": "FPSMovement",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "MovementShared": { "$path": "src/shared" } },
+    "ServerScriptService": { "MovementGuard": { "$path": "src/server/MovementGuard.server.luau" } },
+    "StarterPlayer": {
+      "StarterCharacterScripts": { "MovementController": { "$path": "src/client/MovementController.client.luau" } }
+    }
+  }
+}

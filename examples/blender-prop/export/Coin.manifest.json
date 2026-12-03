@@ -1,0 +1,41 @@
+{
+  "files": [
+    "Coin.fbx"
+  ],
+  "format": "FBX",
+  "mode": "COMBINED",
+  "exported_at": "2026-12-03T09:32:47+00:00",
+  "blender": "5.3.0",
+  "summary": "1 object(s), 1,348 triangles: 0 error(s), 0 warning(s), 0 note(s)",
+  "total_triangles": 1348,
+  "objects": [
+    {
+      "name": "Coin",
+      "triangles": 1348,
+      "size_studs": [
+        2.4,
+        2.4,
+        0.44
+      ],
+      "materials": [
+        "CoinGold"
+      ],
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "issues": [],
+  "studio_import": {
+    "note": "In Studio's 3D Importer keep the defaults: 1 Blender unit = 1 stud, orientation preserved.",
+    "file_transform": {
+      "world_forward": "Front",
+      "world_up": "Top"
+    },
+    "file_geometry": {
+      "scale_unit": "Stud"
+    }
+  }
+}

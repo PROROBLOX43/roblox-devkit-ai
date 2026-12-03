@@ -1,0 +1,22 @@
+{
+  "_about": "Starting-point budgets, not rules. Roblox's hard limits (20,000 triangles per mesh, 4096px textures) are enforced separately. Override any value per project in .devkit.json under \"asset_budgets\", and tune with MicroProfiler / Performance Simulator measurements.",
+  "max_materials_per_mesh": 1,
+  "profiles": {
+    "low_mobile": {
+      "max_texture_px": 512,
+      "triangles": { "hero": 5000, "standard": 1500, "environment": 3000, "background": 300 }
+    },
+    "mobile": {
+      "max_texture_px": 1024,
+      "triangles": { "hero": 8000, "standard": 2500, "environment": 6000, "background": 600 }
+    },
+    "console": {
+      "max_texture_px": 2048,
+      "triangles": { "hero": 15000, "standard": 5000, "environment": 12000, "background": 1500 }
+    },
+    "pc": {
+      "max_texture_px": 2048,
+      "triangles": { "hero": 20000, "standard": 6000, "environment": 15000, "background": 2000 }
+    }
+  }
+}

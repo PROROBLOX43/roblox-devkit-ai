@@ -1,0 +1,26 @@
+name: Wrong finding (false positive or miss)
+description: A check flagged correct code, or missed a real problem.
+labels: [checks]
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: Rule
+      placeholder: "remote-unvalidated-args"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: ["False positive (flagged correct code)", "Missed problem"]
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: Code
+      description: The smallest Luau snippet that shows it.
+      render: lua
+    validations:
+      required: true

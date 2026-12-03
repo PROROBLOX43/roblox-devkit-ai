@@ -1,0 +1,10 @@
+.devkit/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.rbxl
+*.rbxlx.lock
+build/
+.DS_Store
+Thumbs.db

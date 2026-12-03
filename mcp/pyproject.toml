@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "roblox-devkit-mcp"
+version = "0.1.0"
+description = "Local MCP tools for Roblox projects: analysis, validation, lint/typecheck, security and performance audits, asset budgets, snapshots and release checks."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "QuartzGamesStudios" }]
+keywords = ["roblox", "luau", "mcp", "claude-code", "rojo", "security", "gamedev"]
+dependencies = ["mcp>=1.2", "tomli>=2.0; python_version < '3.11'"]
+
+[project.scripts]
+roblox-devkit-mcp = "roblox_devkit_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/roblox_devkit_mcp"]

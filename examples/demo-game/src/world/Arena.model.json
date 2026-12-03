@@ -1,0 +1,331 @@
+{
+  "ClassName": "Model",
+  "Children": [
+    {
+      "Name": "Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [
+          120,
+          2,
+          120
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0,
+              -1,
+              0
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "Anchored": true,
+        "Color": [
+          0.35,
+          0.68,
+          0.38
+        ],
+        "Material": "Grass",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "Name": "WallNorth",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [
+          120,
+          8,
+          2
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0,
+              4,
+              -61
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "Anchored": true,
+        "Color": [
+          0.55,
+          0.42,
+          0.3
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "Name": "WallSouth",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [
+          120,
+          8,
+          2
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0,
+              4,
+              61
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "Anchored": true,
+        "Color": [
+          0.55,
+          0.42,
+          0.3
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "Name": "WallEast",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [
+          2,
+          8,
+          124
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              61,
+              4,
+              0
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "Anchored": true,
+        "Color": [
+          0.55,
+          0.42,
+          0.3
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "Name": "WallWest",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [
+          2,
+          8,
+          124
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              -61,
+              4,
+              0
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "Anchored": true,
+        "Color": [
+          0.55,
+          0.42,
+          0.3
+        ],
+        "Material": "WoodPlanks",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "Name": "CoinZone",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [
+          100,
+          1,
+          100
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0,
+              2.5,
+              0
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "Anchored": true,
+        "Color": [
+          1,
+          1,
+          1
+        ],
+        "Material": "SmoothPlastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth",
+        "Transparency": 1.0,
+        "CanCollide": false,
+        "CanTouch": false,
+        "CanQuery": false
+      }
+    },
+    {
+      "Name": "SpawnLocation",
+      "ClassName": "SpawnLocation",
+      "Properties": {
+        "Size": [
+          12,
+          1,
+          12
+        ],
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0,
+              0.5,
+              0
+            ],
+            "orientation": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                1
+              ]
+            ]
+          }
+        },
+        "Anchored": true,
+        "Color": [
+          0.95,
+          0.77,
+          0.25
+        ],
+        "Material": "SmoothPlastic",
+        "Duration": 0,
+        "TopSurface": "Smooth"
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "files": [
+    "Kart.fbx"
+  ],
+  "format": "FBX",
+  "mode": "COMBINED",
+  "exported_at": "2026-12-03T09:33:15+00:00",
+  "blender": "5.3.0",
+  "summary": "5 object(s), 2,456 triangles: 0 error(s), 0 warning(s), 0 note(s)",
+  "total_triangles": 2456,
+  "objects": [
+    {
+      "name": "Body",
+      "triangles": 1656,
+      "size_studs": [
+        3.9,
+        1.841,
+        7.3
+      ],
+      "materials": [
+        "KartPalette"
+      ],
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "WheelFL",
+      "triangles": 200,
+      "size_studs": [
+        0.8,
+        1.5,
+        1.5
+      ],
+      "materials": [
+        "KartPalette"
+      ],
+      "pivot": [
+        -1.95,
+        -2.3,
+        0.75
+      ]
+    },
+    {
+      "name": "WheelFR",
+      "triangles": 200,
+      "size_studs": [
+        0.8,
+        1.5,
+        1.5
+      ],
+      "materials": [
+        "KartPalette"
+      ],
+      "pivot": [
+        1.95,
+        -2.3,
+        0.75
+      ]
+    },
+    {
+      "name": "WheelRL",
+      "triangles": 200,
+      "size_studs": [
+        1.0,
+        1.7,
+        1.7
+      ],
+      "materials": [
+        "KartPalette"
+      ],
+      "pivot": [
+        -2.05,
+        2.3,
+        0.85
+      ]
+    },
+    {
+      "name": "WheelRR",
+      "triangles": 200,
+      "size_studs": [
+        1.0,
+        1.7,
+        1.7
+      ],
+      "materials": [
+        "KartPalette"
+      ],
+      "pivot": [
+        2.05,
+        2.3,
+        0.85
+      ]
+    }
+  ],
+  "issues": [],
+  "studio_import": {
+    "note": "In Studio's 3D Importer keep the defaults: 1 Blender unit = 1 stud, orientation preserved.",
+    "file_transform": {
+      "world_forward": "Front",
+      "world_up": "Top"
+    },
+    "file_geometry": {
+      "scale_unit": "Stud"
+    }
+  }
+}

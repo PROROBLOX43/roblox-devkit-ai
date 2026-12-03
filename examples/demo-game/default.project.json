@@ -1,0 +1,11 @@
+{
+  "name": "CoinRush",
+  "tree": {
+    "$className": "DataModel",
+    "ServerScriptService": { "Server": { "$path": "src/server" } },
+    "ReplicatedStorage": { "Shared": { "$path": "src/shared" } },
+    "StarterPlayer": { "StarterPlayerScripts": { "Client": { "$path": "src/client" } } },
+    "StarterGui": { "HUD": { "$path": "src/ui/HUD.model.json" } },
+    "Workspace": { "Arena": { "$path": "src/world/Arena.model.json" } }
+  }
+}

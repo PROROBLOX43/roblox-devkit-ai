@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "roblox-devkit": {
+      "command": "uvx",
+      "args": ["--from", "${CLAUDE_PLUGIN_ROOT}/mcp", "roblox-devkit-mcp"]
+    }
+  }
+}

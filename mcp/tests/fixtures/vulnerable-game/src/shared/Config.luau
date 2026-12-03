@@ -1,0 +1,3 @@
+return {
+	StartingCoins = 50,
+}

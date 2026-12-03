@@ -1,0 +1,29 @@
+name: Bug report
+description: Something in the DevKit doesn't work as documented.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you asked Claude or which tool you ran, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: devkit_doctor output
+      description: Ask Claude to run `devkit_doctor` and paste the result. Remove anything private.
+      render: json
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: "DevKit 0.1.0, Claude Code 2.x, Windows 11, Studio version..."
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest project that shows it
+      description: A few files or a Rojo project is ideal. Don't share code you don't have the rights to.

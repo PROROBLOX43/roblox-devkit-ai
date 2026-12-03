@@ -1,0 +1,12 @@
+{
+  "name": "roblox-devkit",
+  "description": "Roblox DevKit AI: skills, agents and MCP tools for Roblox game development with Claude Code.",
+  "owner": { "name": "QuartzGamesStudios", "url": "https://github.com/PROROBLOX43" },
+  "plugins": [
+    {
+      "name": "roblox-devkit-ai",
+      "source": "./",
+      "description": "Skills, specialist agents and local MCP tools for Roblox development (Studio MCP + Blender MCP workflows)."
+    }
+  ]
+}

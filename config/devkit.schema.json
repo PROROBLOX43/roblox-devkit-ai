@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PROROBLOX43/roblox-devkit-ai/config/devkit.schema.json",
+  "title": "Roblox DevKit AI project config (.devkit.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "mode": {
+      "description": "Default development mode. The user's request always overrides it.",
+      "enum": ["quick", "professional", "studio", "asset", "audit", "polish", "release"]
+    },
+    "art_style": {
+      "description": "Default art style for new assets.",
+      "enum": ["low-poly", "stylized", "stud-style", "realistic", "simulator", "cartoon", "competitive-fps"]
+    },
+    "target_devices": {
+      "type": "array",
+      "items": { "enum": ["low_mobile", "mobile", "console", "pc"] }
+    },
+    "ignore": {
+      "description": "Glob patterns (relative to the project) the DevKit tools skip.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "conventions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "module_case": { "enum": ["PascalCase", "camelCase", "snake_case", "kebab-case"] },
+        "script_case": { "enum": ["PascalCase", "camelCase", "snake_case", "kebab-case"] },
+        "remote_case": { "enum": ["PascalCase", "camelCase", "snake_case", "kebab-case"] },
+        "extension": { "enum": [".luau", ".lua"] }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "properties": {
+        "profile": { "enum": ["low_mobile", "mobile", "console", "pc"] },
+        "importance": { "enum": ["hero", "standard", "environment", "background"] }
+      }
+    },
+    "asset_budgets": {
+      "description": "Overrides for the default asset budgets (same shape as the bundled asset-budgets.json).",
+      "type": "object"
+    },
+    "max_prints": { "type": "integer", "minimum": 0 },
+    "notes": {
+      "description": "Free-form project rules for Claude (e.g. 'Rojo owns src/, Studio owns Workspace').",
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

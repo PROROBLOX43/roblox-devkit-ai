@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/PROROBLOX43/roblox-devkit-ai/main/config/devkit.schema.json",
+  "mode": "professional",
+  "art_style": "stylized",
+  "target_devices": ["mobile", "pc"],
+  "ignore": ["src/vendor/**", "Packages/**"],
+  "conventions": {
+    "module_case": "PascalCase",
+    "script_case": "PascalCase",
+    "remote_case": "PascalCase",
+    "extension": ".luau"
+  },
+  "budgets": { "profile": "mobile", "importance": "standard" },
+  "asset_budgets": {
+    "profiles": {
+      "mobile": { "max_texture_px": 1024, "triangles": { "hero": 10000, "standard": 3000, "environment": 6000, "background": 600 } }
+    }
+  },
+  "notes": [
+    "Rojo owns src/ (ServerScriptService, ReplicatedStorage.Shared, StarterPlayerScripts). Studio owns Workspace, Lighting and StarterGui.",
+    "All UI is built as ScreenGui instances in StarterGui, never generated at runtime."
+  ]
+}

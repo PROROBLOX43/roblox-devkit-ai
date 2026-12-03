@@ -1,0 +1,787 @@
+{
+  "analysis": {
+    "root": "vulnerable-game",
+    "kind": "rojo",
+    "rojo_project": "default.project.json",
+    "scripts": {
+      "total": 7,
+      "by_class": {
+        "Script": 4,
+        "ModuleScript": 2,
+        "LocalScript": 1
+      },
+      "by_context": {
+        "server": 4,
+        "shared": 2,
+        "client": 1
+      },
+      "lines": 93
+    },
+    "largest_scripts": [
+      {
+        "where": "src/server/Data.server.luau",
+        "lines": 23,
+        "class": "Script"
+      },
+      {
+        "where": "src/server/Loop.server.luau",
+        "lines": 19,
+        "class": "Script"
+      },
+      {
+        "where": "src/server/Admin.server.luau",
+        "lines": 14,
+        "class": "Script"
+      },
+      {
+        "where": "src/server/Shop.server.luau",
+        "lines": 14,
+        "class": "Script"
+      },
+      {
+        "where": "src/client/Gun.client.luau",
+        "lines": 10,
+        "class": "LocalScript"
+      },
+      {
+        "where": "src/shared/Util.luau",
+        "lines": 9,
+        "class": "ModuleScript"
+      },
+      {
+        "where": "src/shared/Config.luau",
+        "lines": 4,
+        "class": "ModuleScript"
+      }
+    ],
+    "services_used": {
+      "ReplicatedStorage": 4,
+      "DataStoreService": 1,
+      "MarketplaceService": 1,
+      "RunService": 1
+    },
+    "datastores": {
+      "PlayerData": 1
+    },
+    "remotes_created_in_code": 1,
+    "require_calls": 3,
+    "has_process_receipt": true,
+    "places": [],
+    "unreadable_files": [],
+    "notes": [
+      "Rojo project: treat the files as the source of truth; don't edit synced scripts in Studio."
+    ]
+  },
+  "release": {
+    "verdict": "NOT READY",
+    "blocking": [
+      {
+        "severity": "error",
+        "rule": "rojo_missing_path",
+        "message": "$path 'src/missing-map' does not exist",
+        "where": "Workspace.Map"
+      },
+      {
+        "severity": "error",
+        "rule": "module-no-return",
+        "message": "ModuleScript never returns a value; require() will error.",
+        "where": "src/shared/Util.luau",
+        "fix": "Return the module table at the end."
+      },
+      {
+        "severity": "error",
+        "rule": "client-authoritative-value",
+        "message": "RemoteEvent 'giveCoins' applies the client-sent 'amount' directly. A client can send any number here (infinite money, one-hit kills).",
+        "where": "src/server/Admin.server.luau",
+        "line": 5,
+        "snippet": "target.leaderstats.Coins.Value += amount",
+        "fix": "Compute 'amount' on the server (price tables, weapon stats) and only accept an id or choice from the client."
+      },
+      {
+        "severity": "error",
+        "rule": "remote-missing-permission",
+        "message": "Remote 'giveCoins' looks like a privileged action but its handler never checks who's calling. Any player can fire it.",
+        "where": "src/server/Admin.server.luau",
+        "line": 7,
+        "snippet": "giveCoins.OnServerEvent:Connect(onGiveCoins)",
+        "fix": "Check the caller's UserId (or group rank) against an allow-list on the server first."
+      },
+      {
+        "severity": "error",
+        "rule": "remote-require",
+        "message": "require() with a numeric asset id loads code that isn't in your game and can change at any time.",
+        "where": "src/server/Data.server.luau",
+        "line": 5,
+        "snippet": "local helper = require(1234567890)",
+        "fix": "Copy the module into your game (after reading it) or remove it."
+      },
+      {
+        "severity": "error",
+        "rule": "loadstring",
+        "message": "loadstring() runs strings as code. With LoadStringEnabled on, any injected string becomes server code.",
+        "where": "src/server/Data.server.luau",
+        "line": 22,
+        "snippet": "loadstring(helper.code)()",
+        "fix": "Remove it and keep ServerScriptService.LoadStringEnabled off."
+      },
+      {
+        "severity": "error",
+        "rule": "receipt-never-retries",
+        "message": "ProcessReceipt never returns NotProcessedYet. If granting or saving fails, the player is charged and gets nothing, and Roblox won't retry.",
+        "where": "src/server/Data.server.luau",
+        "line": 16,
+        "snippet": "MarketplaceService.ProcessReceipt = function(receiptInfo)",
+        "fix": "Return NotProcessedYet whenever the grant or save fails (and when the player has left); return PurchaseGranted only after saving."
+      },
+      {
+        "severity": "error",
+        "rule": "client-authoritative-value",
+        "message": "RemoteEvent 'buyItem' applies the client-sent 'price' directly. A client can send any number here (infinite money, one-hit kills).",
+        "where": "src/server/Shop.server.luau",
+        "line": 10,
+        "snippet": "coins.Value -= price",
+        "fix": "Compute 'price' on the server (price tables, weapon stats) and only accept an id or choice from the client."
+      },
+      {
+        "severity": "error",
+        "rule": "unyielding-loop",
+        "message": "Infinite loop without a yield or exit. This freezes the script (and the client or server) as soon as it runs.",
+        "where": "src/server/Loop.server.luau",
+        "line": 4,
+        "snippet": "while true do",
+        "fix": "Add task.wait() inside the loop or give it a real exit condition."
+      },
+      {
+        "severity": "error",
+        "rule": "runtime-asset-require",
+        "message": "Loads module asset 1234567890 at runtime: its code isn't reviewed or versioned with your game.",
+        "where": "src/server/Data.server.luau",
+        "line": 5,
+        "fix": "Vendor the module (or install it with Wally) so its code is in your repo."
+      }
+    ],
+    "sections": {
+      "structure": {
+        "error": 1,
+        "warning": 1,
+        "info": 2
+      },
+      "lint": {
+        "error": 1,
+        "warning": 1,
+        "info": 5
+      },
+      "security": {
+        "error": 6,
+        "warning": 10,
+        "info": 0
+      },
+      "performance": {
+        "error": 1,
+        "warning": 4,
+        "info": 0
+      },
+      "naming": {
+        "error": 0,
+        "warning": 0,
+        "info": 0
+      },
+      "dependencies": {
+        "error": 1,
+        "warning": 0,
+        "info": 1
+      },
+      "hygiene": {
+        "error": 0,
+        "warning": 3,
+        "info": 0
+      }
+    },
+    "details": {
+      "structure": {
+        "counts": {
+          "error": 1,
+          "warning": 1,
+          "info": 2
+        },
+        "findings": [
+          {
+            "severity": "error",
+            "rule": "rojo_missing_path",
+            "message": "$path 'src/missing-map' does not exist",
+            "where": "Workspace.Map"
+          },
+          {
+            "severity": "warning",
+            "rule": "require-not-found",
+            "message": "require() target 'ReplicatedStorage.Shared.DoesNotExist' doesn't match any module in the project.",
+            "where": "src/shared/Util.luau",
+            "line": 2,
+            "snippet": "local Missing = require(script.Parent.DoesNotExist)",
+            "fix": "Check the path/name, or add the module."
+          },
+          {
+            "severity": "info",
+            "rule": "no-selene-config",
+            "message": "No selene.toml; Selene won't know the Roblox standard library.",
+            "where": ".",
+            "fix": "Add selene.toml with `std = \"roblox\"`."
+          },
+          {
+            "severity": "info",
+            "rule": "no-stylua-config",
+            "message": "No stylua.toml; formatting falls back to defaults.",
+            "where": ".",
+            "fix": "Add a stylua.toml so everyone formats the same way."
+          }
+        ]
+      },
+      "lint": {
+        "counts": {
+          "error": 1,
+          "warning": 1,
+          "info": 5
+        },
+        "findings": [
+          {
+            "severity": "error",
+            "rule": "module-no-return",
+            "message": "ModuleScript never returns a value; require() will error.",
+            "where": "src/shared/Util.luau",
+            "fix": "Return the module table at the end."
+          },
+          {
+            "severity": "warning",
+            "rule": "instance-new-parent",
+            "message": "Instance.new(class, parent) parents before properties are set, which replicates every property change.",
+            "where": "src/server/Loop.server.luau",
+            "line": 5,
+            "snippet": "local part = Instance.new(\"Part\", workspace)",
+            "fix": "Create the instance, set its properties, then set .Parent last."
+          },
+          {
+            "severity": "info",
+            "rule": "direct-service-index",
+            "message": "Services are indexed directly instead of with GetService.",
+            "where": "src/server/Admin.server.luau",
+            "line": 9,
+            "snippet": "game.Players.PlayerAdded:Connect(function(player)",
+            "fix": "Use game:GetService(\"...\") once at the top of the script."
+          },
+          {
+            "severity": "info",
+            "rule": "direct-service-index",
+            "message": "Services are indexed directly instead of with GetService.",
+            "where": "src/server/Data.server.luau",
+            "line": 7,
+            "snippet": "game.Players.PlayerAdded:Connect(function(player)",
+            "fix": "Use game:GetService(\"...\") once at the top of the script."
+          },
+          {
+            "severity": "info",
+            "rule": "direct-service-index",
+            "message": "Services are indexed directly instead of with GetService.",
+            "where": "src/server/Data.server.luau",
+            "line": 12,
+            "snippet": "game.Players.PlayerRemoving:Connect(function(player)",
+            "fix": "Use game:GetService(\"...\") once at the top of the script."
+          },
+          {
+            "severity": "info",
+            "rule": "direct-service-index",
+            "message": "Services are indexed directly instead of with GetService.",
+            "where": "src/server/Data.server.luau",
+            "line": 17,
+            "snippet": "local player = game.Players:GetPlayerByUserId(receiptInfo.PlayerId)",
+            "fix": "Use game:GetService(\"...\") once at the top of the script."
+          },
+          {
+            "severity": "info",
+            "rule": "todo-marker",
+            "message": "TODO: finish rounding helpers",
+            "where": "src/shared/Util.luau",
+            "line": 5,
+            "fix": "Finish it or track it in an issue before release."
+          }
+        ]
+      },
+      "security": {
+        "counts": {
+          "error": 6,
+          "warning": 10,
+          "info": 0
+        },
+        "findings": [
+          {
+            "severity": "error",
+            "rule": "client-authoritative-value",
+            "message": "RemoteEvent 'giveCoins' applies the client-sent 'amount' directly. A client can send any number here (infinite money, one-hit kills).",
+            "where": "src/server/Admin.server.luau",
+            "line": 5,
+            "snippet": "target.leaderstats.Coins.Value += amount",
+            "fix": "Compute 'amount' on the server (price tables, weapon stats) and only accept an id or choice from the client."
+          },
+          {
+            "severity": "error",
+            "rule": "remote-missing-permission",
+            "message": "Remote 'giveCoins' looks like a privileged action but its handler never checks who's calling. Any player can fire it.",
+            "where": "src/server/Admin.server.luau",
+            "line": 7,
+            "snippet": "giveCoins.OnServerEvent:Connect(onGiveCoins)",
+            "fix": "Check the caller's UserId (or group rank) against an allow-list on the server first."
+          },
+          {
+            "severity": "error",
+            "rule": "remote-require",
+            "message": "require() with a numeric asset id loads code that isn't in your game and can change at any time.",
+            "where": "src/server/Data.server.luau",
+            "line": 5,
+            "snippet": "local helper = require(1234567890)",
+            "fix": "Copy the module into your game (after reading it) or remove it."
+          },
+          {
+            "severity": "error",
+            "rule": "receipt-never-retries",
+            "message": "ProcessReceipt never returns NotProcessedYet. If granting or saving fails, the player is charged and gets nothing, and Roblox won't retry.",
+            "where": "src/server/Data.server.luau",
+            "line": 16,
+            "snippet": "MarketplaceService.ProcessReceipt = function(receiptInfo)",
+            "fix": "Return NotProcessedYet whenever the grant or save fails (and when the player has left); return PurchaseGranted only after saving."
+          },
+          {
+            "severity": "error",
+            "rule": "loadstring",
+            "message": "loadstring() runs strings as code. With LoadStringEnabled on, any injected string becomes server code.",
+            "where": "src/server/Data.server.luau",
+            "line": 22,
+            "snippet": "loadstring(helper.code)()",
+            "fix": "Remove it and keep ServerScriptService.LoadStringEnabled off."
+          },
+          {
+            "severity": "error",
+            "rule": "client-authoritative-value",
+            "message": "RemoteEvent 'buyItem' applies the client-sent 'price' directly. A client can send any number here (infinite money, one-hit kills).",
+            "where": "src/server/Shop.server.luau",
+            "line": 10,
+            "snippet": "coins.Value -= price",
+            "fix": "Compute 'price' on the server (price tables, weapon stats) and only accept an id or choice from the client."
+          },
+          {
+            "severity": "warning",
+            "rule": "client-sends-sensitive-value",
+            "message": "The client sends a price/damage/reward value to the server. If the server trusts it, exploiters can change it.",
+            "where": "src/client/Gun.client.luau",
+            "line": 6,
+            "snippet": "shoot:FireServer(target, damage)",
+            "fix": "Send only what the player chose (an item id, a target) and let the server look up the numbers."
+          },
+          {
+            "severity": "warning",
+            "rule": "remote-no-rate-limit",
+            "message": "RemoteEvent 'giveCoins' changes game state but has no cooldown or rate limit. Spamming it can dupe rewards or lag the server.",
+            "where": "src/server/Admin.server.luau",
+            "line": 7,
+            "snippet": "giveCoins.OnServerEvent:Connect(onGiveCoins)",
+            "fix": "Track the last call time per player (os.clock()) and ignore calls that come too fast."
+          },
+          {
+            "severity": "warning",
+            "rule": "remote-unvalidated-args",
+            "message": "RemoteEvent 'giveCoins' uses client arguments (target, amount) without any type or range check. Exploiters can send any value: wrong types, NaN, huge numbers, other players' objects.",
+            "where": "src/server/Admin.server.luau",
+            "line": 7,
+            "snippet": "giveCoins.OnServerEvent:Connect(onGiveCoins)",
+            "fix": "Check each argument with typeof()/math.clamp/allow-lists before using it, or wrap the remote with a validator such as RemoteGuard."
+          },
+          {
+            "severity": "warning",
+            "rule": "name-based-permission",
+            "message": "Permission check by player name. Names can change, and a new account can take an old name.",
+            "where": "src/server/Admin.server.luau",
+            "line": 10,
+            "snippet": "if player.Name == \"Builderman\" then -- admin check",
+            "fix": "Compare player.UserId against a list of user ids instead."
+          },
+          {
+            "severity": "warning",
+            "rule": "datastore-no-pcall",
+            "message": "GetAsync isn't wrapped in pcall. DataStore calls fail regularly (throttling, outages) and an error here can lose data or break the join flow.",
+            "where": "src/server/Data.server.luau",
+            "line": 8,
+            "snippet": "local data = store:GetAsync(\"Player_\" .. player.UserId) or { Coins = 0 }",
+            "fix": "Wrap it in pcall and retry with backoff; don't overwrite data after a failed load."
+          },
+          {
+            "severity": "warning",
+            "rule": "datastore-race",
+            "message": "Player data is read with GetAsync and written with SetAsync with no session lock. Joining a second server quickly can duplicate items or roll back progress.",
+            "where": "src/server/Data.server.luau",
+            "line": 13,
+            "snippet": "store:SetAsync(\"Player_\" .. player.UserId, { Coins = player:GetAttribute(\"Coins\") })",
+            "fix": "Use UpdateAsync with a session lock (e.g. SafeStore or ProfileStore)."
+          },
+          {
+            "severity": "warning",
+            "rule": "receipt-no-dedupe",
+            "message": "ProcessReceipt never looks at receiptInfo.PurchaseId, so a retried receipt can be granted twice.",
+            "where": "src/server/Data.server.luau",
+            "line": 16,
+            "snippet": "MarketplaceService.ProcessReceipt = function(receiptInfo)",
+            "fix": "Store handled PurchaseIds in the player's data and skip duplicates."
+          },
+          {
+            "severity": "warning",
+            "rule": "receipt-not-saved",
+            "message": "ProcessReceipt grants the purchase without saving first. A server crash right after can lose a paid item.",
+            "where": "src/server/Data.server.luau",
+            "line": 16,
+            "snippet": "MarketplaceService.ProcessReceipt = function(receiptInfo)",
+            "fix": "Save the player's data (or record the PurchaseId) before returning PurchaseGranted."
+          },
+          {
+            "severity": "warning",
+            "rule": "remote-no-rate-limit",
+            "message": "RemoteEvent 'buyItem' changes game state but has no cooldown or rate limit. Spamming it can dupe rewards or lag the server.",
+            "where": "src/server/Shop.server.luau",
+            "line": 8,
+            "snippet": "buyItem.OnServerEvent:Connect(function(player, itemId, price)",
+            "fix": "Track the last call time per player (os.clock()) and ignore calls that come too fast."
+          },
+          {
+            "severity": "warning",
+            "rule": "remote-unvalidated-args",
+            "message": "RemoteEvent 'buyItem' uses client arguments (itemId, price) without any type or range check. Exploiters can send any value: wrong types, NaN, huge numbers, other players' objects.",
+            "where": "src/server/Shop.server.luau",
+            "line": 8,
+            "snippet": "buyItem.OnServerEvent:Connect(function(player, itemId, price)",
+            "fix": "Check each argument with typeof()/math.clamp/allow-lists before using it, or wrap the remote with a validator such as RemoteGuard."
+          }
+        ]
+      },
+      "performance": {
+        "counts": {
+          "error": 1,
+          "warning": 4,
+          "info": 0
+        },
+        "findings": [
+          {
+            "severity": "error",
+            "rule": "unyielding-loop",
+            "message": "Infinite loop without a yield or exit. This freezes the script (and the client or server) as soon as it runs.",
+            "where": "src/server/Loop.server.luau",
+            "line": 4,
+            "snippet": "while true do",
+            "fix": "Add task.wait() inside the loop or give it a real exit condition."
+          },
+          {
+            "severity": "warning",
+            "rule": "heavy-per-frame",
+            "message": "Inside a Heartbeat callback: Creates instances every frame (garbage + replication). Pool or reuse them.",
+            "where": "src/server/Loop.server.luau",
+            "line": 10,
+            "snippet": "local marker = Instance.new(\"Part\")",
+            "fix": "Move it out of the per-frame callback or throttle it."
+          },
+          {
+            "severity": "warning",
+            "rule": "heavy-per-frame",
+            "message": "Inside a Heartbeat callback: Sends a network message every frame. Send on change or throttle to a few times a second.",
+            "where": "src/server/Loop.server.luau",
+            "line": 12,
+            "snippet": "events.Sync:FireAllClients(os.clock())",
+            "fix": "Move it out of the per-frame callback or throttle it."
+          },
+          {
+            "severity": "warning",
+            "rule": "deprecated-api",
+            "message": "spawn() used 1 time(s). spawn() delays a frame and can be throttled.",
+            "where": "src/server/Loop.server.luau",
+            "line": 15,
+            "snippet": "spawn(function()",
+            "fix": "Replace with task.spawn()."
+          },
+          {
+            "severity": "warning",
+            "rule": "deprecated-api",
+            "message": "wait() used 1 time(s). wait() throttles and can resume late; task.wait() is precise.",
+            "where": "src/server/Loop.server.luau",
+            "line": 16,
+            "snippet": "wait(5)",
+            "fix": "Replace with task.wait()."
+          }
+        ]
+      },
+      "naming": {
+        "counts": {
+          "error": 0,
+          "warning": 0,
+          "info": 0
+        },
+        "findings": []
+      },
+      "dependencies": {
+        "counts": {
+          "error": 1,
+          "warning": 0,
+          "info": 1
+        },
+        "findings": [
+          {
+            "severity": "error",
+            "rule": "runtime-asset-require",
+            "message": "Loads module asset 1234567890 at runtime: its code isn't reviewed or versioned with your game.",
+            "where": "src/server/Data.server.luau",
+            "line": 5,
+            "fix": "Vendor the module (or install it with Wally) so its code is in your repo."
+          },
+          {
+            "severity": "info",
+            "rule": "no-toolchain-file",
+            "message": "No rokit.toml/aftman.toml: teammates and CI may run different Rojo/StyLua/Selene versions.",
+            "where": ".",
+            "fix": "Run `rokit init` and `rokit add rojo-rbx/rojo` (etc.) to pin versions."
+          }
+        ]
+      },
+      "hygiene": {
+        "counts": {
+          "error": 0,
+          "warning": 3,
+          "info": 0
+        },
+        "findings": [
+          {
+            "severity": "warning",
+            "rule": "missing-doc",
+            "message": "README.md is missing.",
+            "where": "."
+          },
+          {
+            "severity": "warning",
+            "rule": "missing-doc",
+            "message": "LICENSE is missing.",
+            "where": "."
+          },
+          {
+            "severity": "warning",
+            "rule": "missing-doc",
+            "message": "CHANGELOG.md is missing.",
+            "where": "."
+          }
+        ]
+      }
+    },
+    "note": "Static checks only. Also playtest on a phone-sized device in Studio and review the Developer Console before publishing."
+  },
+  "security": {
+    "counts": {
+      "error": 6,
+      "warning": 10,
+      "info": 0
+    },
+    "findings": [
+      {
+        "severity": "error",
+        "rule": "client-authoritative-value",
+        "message": "RemoteEvent 'giveCoins' applies the client-sent 'amount' directly. A client can send any number here (infinite money, one-hit kills).",
+        "where": "src/server/Admin.server.luau",
+        "line": 5,
+        "snippet": "target.leaderstats.Coins.Value += amount",
+        "fix": "Compute 'amount' on the server (price tables, weapon stats) and only accept an id or choice from the client."
+      },
+      {
+        "severity": "error",
+        "rule": "remote-missing-permission",
+        "message": "Remote 'giveCoins' looks like a privileged action but its handler never checks who's calling. Any player can fire it.",
+        "where": "src/server/Admin.server.luau",
+        "line": 7,
+        "snippet": "giveCoins.OnServerEvent:Connect(onGiveCoins)",
+        "fix": "Check the caller's UserId (or group rank) against an allow-list on the server first."
+      },
+      {
+        "severity": "error",
+        "rule": "remote-require",
+        "message": "require() with a numeric asset id loads code that isn't in your game and can change at any time.",
+        "where": "src/server/Data.server.luau",
+        "line": 5,
+        "snippet": "local helper = require(1234567890)",
+        "fix": "Copy the module into your game (after reading it) or remove it."
+      },
+      {
+        "severity": "error",
+        "rule": "receipt-never-retries",
+        "message": "ProcessReceipt never returns NotProcessedYet. If granting or saving fails, the player is charged and gets nothing, and Roblox won't retry.",
+        "where": "src/server/Data.server.luau",
+        "line": 16,
+        "snippet": "MarketplaceService.ProcessReceipt = function(receiptInfo)",
+        "fix": "Return NotProcessedYet whenever the grant or save fails (and when the player has left); return PurchaseGranted only after saving."
+      },
+      {
+        "severity": "error",
+        "rule": "loadstring",
+        "message": "loadstring() runs strings as code. With LoadStringEnabled on, any injected string becomes server code.",
+        "where": "src/server/Data.server.luau",
+        "line": 22,
+        "snippet": "loadstring(helper.code)()",
+        "fix": "Remove it and keep ServerScriptService.LoadStringEnabled off."
+      },
+      {
+        "severity": "error",
+        "rule": "client-authoritative-value",
+        "message": "RemoteEvent 'buyItem' applies the client-sent 'price' directly. A client can send any number here (infinite money, one-hit kills).",
+        "where": "src/server/Shop.server.luau",
+        "line": 10,
+        "snippet": "coins.Value -= price",
+        "fix": "Compute 'price' on the server (price tables, weapon stats) and only accept an id or choice from the client."
+      },
+      {
+        "severity": "warning",
+        "rule": "client-sends-sensitive-value",
+        "message": "The client sends a price/damage/reward value to the server. If the server trusts it, exploiters can change it.",
+        "where": "src/client/Gun.client.luau",
+        "line": 6,
+        "snippet": "shoot:FireServer(target, damage)",
+        "fix": "Send only what the player chose (an item id, a target) and let the server look up the numbers."
+      },
+      {
+        "severity": "warning",
+        "rule": "remote-no-rate-limit",
+        "message": "RemoteEvent 'giveCoins' changes game state but has no cooldown or rate limit. Spamming it can dupe rewards or lag the server.",
+        "where": "src/server/Admin.server.luau",
+        "line": 7,
+        "snippet": "giveCoins.OnServerEvent:Connect(onGiveCoins)",
+        "fix": "Track the last call time per player (os.clock()) and ignore calls that come too fast."
+      },
+      {
+        "severity": "warning",
+        "rule": "remote-unvalidated-args",
+        "message": "RemoteEvent 'giveCoins' uses client arguments (target, amount) without any type or range check. Exploiters can send any value: wrong types, NaN, huge numbers, other players' objects.",
+        "where": "src/server/Admin.server.luau",
+        "line": 7,
+        "snippet": "giveCoins.OnServerEvent:Connect(onGiveCoins)",
+        "fix": "Check each argument with typeof()/math.clamp/allow-lists before using it, or wrap the remote with a validator such as RemoteGuard."
+      },
+      {
+        "severity": "warning",
+        "rule": "name-based-permission",
+        "message": "Permission check by player name. Names can change, and a new account can take an old name.",
+        "where": "src/server/Admin.server.luau",
+        "line": 10,
+        "snippet": "if player.Name == \"Builderman\" then -- admin check",
+        "fix": "Compare player.UserId against a list of user ids instead."
+      },
+      {
+        "severity": "warning",
+        "rule": "datastore-no-pcall",
+        "message": "GetAsync isn't wrapped in pcall. DataStore calls fail regularly (throttling, outages) and an error here can lose data or break the join flow.",
+        "where": "src/server/Data.server.luau",
+        "line": 8,
+        "snippet": "local data = store:GetAsync(\"Player_\" .. player.UserId) or { Coins = 0 }",
+        "fix": "Wrap it in pcall and retry with backoff; don't overwrite data after a failed load."
+      },
+      {
+        "severity": "warning",
+        "rule": "datastore-race",
+        "message": "Player data is read with GetAsync and written with SetAsync with no session lock. Joining a second server quickly can duplicate items or roll back progress.",
+        "where": "src/server/Data.server.luau",
+        "line": 13,
+        "snippet": "store:SetAsync(\"Player_\" .. player.UserId, { Coins = player:GetAttribute(\"Coins\") })",
+        "fix": "Use UpdateAsync with a session lock (e.g. SafeStore or ProfileStore)."
+      },
+      {
+        "severity": "warning",
+        "rule": "receipt-no-dedupe",
+        "message": "ProcessReceipt never looks at receiptInfo.PurchaseId, so a retried receipt can be granted twice.",
+        "where": "src/server/Data.server.luau",
+        "line": 16,
+        "snippet": "MarketplaceService.ProcessReceipt = function(receiptInfo)",
+        "fix": "Store handled PurchaseIds in the player's data and skip duplicates."
+      },
+      {
+        "severity": "warning",
+        "rule": "receipt-not-saved",
+        "message": "ProcessReceipt grants the purchase without saving first. A server crash right after can lose a paid item.",
+        "where": "src/server/Data.server.luau",
+        "line": 16,
+        "snippet": "MarketplaceService.ProcessReceipt = function(receiptInfo)",
+        "fix": "Save the player's data (or record the PurchaseId) before returning PurchaseGranted."
+      },
+      {
+        "severity": "warning",
+        "rule": "remote-no-rate-limit",
+        "message": "RemoteEvent 'buyItem' changes game state but has no cooldown or rate limit. Spamming it can dupe rewards or lag the server.",
+        "where": "src/server/Shop.server.luau",
+        "line": 8,
+        "snippet": "buyItem.OnServerEvent:Connect(function(player, itemId, price)",
+        "fix": "Track the last call time per player (os.clock()) and ignore calls that come too fast."
+      },
+      {
+        "severity": "warning",
+        "rule": "remote-unvalidated-args",
+        "message": "RemoteEvent 'buyItem' uses client arguments (itemId, price) without any type or range check. Exploiters can send any value: wrong types, NaN, huge numbers, other players' objects.",
+        "where": "src/server/Shop.server.luau",
+        "line": 8,
+        "snippet": "buyItem.OnServerEvent:Connect(function(player, itemId, price)",
+        "fix": "Check each argument with typeof()/math.clamp/allow-lists before using it, or wrap the remote with a validator such as RemoteGuard."
+      }
+    ],
+    "disclaimer": "Static heuristics. Review each finding; no tool can prove a game is exploit-proof."
+  },
+  "performance": {
+    "counts": {
+      "error": 1,
+      "warning": 4,
+      "info": 0
+    },
+    "findings": [
+      {
+        "severity": "error",
+        "rule": "unyielding-loop",
+        "message": "Infinite loop without a yield or exit. This freezes the script (and the client or server) as soon as it runs.",
+        "where": "src/server/Loop.server.luau",
+        "line": 4,
+        "snippet": "while true do",
+        "fix": "Add task.wait() inside the loop or give it a real exit condition."
+      },
+      {
+        "severity": "warning",
+        "rule": "heavy-per-frame",
+        "message": "Inside a Heartbeat callback: Creates instances every frame (garbage + replication). Pool or reuse them.",
+        "where": "src/server/Loop.server.luau",
+        "line": 10,
+        "snippet": "local marker = Instance.new(\"Part\")",
+        "fix": "Move it out of the per-frame callback or throttle it."
+      },
+      {
+        "severity": "warning",
+        "rule": "heavy-per-frame",
+        "message": "Inside a Heartbeat callback: Sends a network message every frame. Send on change or throttle to a few times a second.",
+        "where": "src/server/Loop.server.luau",
+        "line": 12,
+        "snippet": "events.Sync:FireAllClients(os.clock())",
+        "fix": "Move it out of the per-frame callback or throttle it."
+      },
+      {
+        "severity": "warning",
+        "rule": "deprecated-api",
+        "message": "spawn() used 1 time(s). spawn() delays a frame and can be throttled.",
+        "where": "src/server/Loop.server.luau",
+        "line": 15,
+        "snippet": "spawn(function()",
+        "fix": "Replace with task.spawn()."
+      },
+      {
+        "severity": "warning",
+        "rule": "deprecated-api",
+        "message": "wait() used 1 time(s). wait() throttles and can resume late; task.wait() is precise.",
+        "where": "src/server/Loop.server.luau",
+        "line": 16,
+        "snippet": "wait(5)",
+        "fix": "Replace with task.wait()."
+      }
+    ],
+    "places": [],
+    "disclaimer": "Likely costs from static analysis, not measurements."
+  }
+}

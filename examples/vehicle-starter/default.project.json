@@ -1,0 +1,12 @@
+{
+  "name": "VehicleStarter",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "VehicleShared": { "$path": "src/shared" } },
+    "ServerScriptService": { "Vehicles": { "$path": "src/server" } },
+    "StarterPlayer": {
+      "StarterPlayerScripts": { "VehicleController": { "$path": "src/client/VehicleController.client.luau" } }
+    },
+    "Workspace": { "Vehicles": { "$className": "Folder" } }
+  }
+}

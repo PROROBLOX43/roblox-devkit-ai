@@ -1,0 +1,6 @@
+{
+  "mode": "professional",
+  "art_style": "simulator",
+  "target_devices": ["mobile", "pc"],
+  "notes": ["Rojo owns every script. Arena.model.json is a gameplay blockout; replace visuals with Blender meshes."]
+}

@@ -1,0 +1,1405 @@
+{
+  "ClassName": "ScreenGui",
+  "Properties": {
+    "ResetOnSpawn": false,
+    "ZIndexBehavior": "Sibling",
+    "ScreenInsets": "CoreUISafeInsets"
+  },
+  "Children": [
+    {
+      "Name": "UIScale",
+      "ClassName": "UIScale",
+      "Properties": {
+        "Scale": 1.0
+      }
+    },
+    {
+      "Name": "TopBar",
+      "ClassName": "Frame",
+      "Properties": {
+        "AnchorPoint": [
+          0.5,
+          0
+        ],
+        "Position": {
+          "UDim2": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0,
+              12
+            ]
+          ]
+        },
+        "Size": {
+          "UDim2": [
+            [
+              0,
+              360
+            ],
+            [
+              0,
+              78
+            ]
+          ]
+        },
+        "BackgroundColor3": [
+          0.09,
+          0.1,
+          0.14
+        ],
+        "BackgroundTransparency": 0.15
+      },
+      "Children": [
+        {
+          "Name": "UICorner",
+          "ClassName": "UICorner",
+          "Properties": {
+            "CornerRadius": {
+              "UDim": [
+                0,
+                14
+              ]
+            }
+          }
+        },
+        {
+          "Name": "UIStroke",
+          "ClassName": "UIStroke",
+          "Properties": {
+            "Color": [
+              1.0,
+              0.77,
+              0.16
+            ],
+            "Thickness": 2,
+            "ApplyStrokeMode": "Border"
+          }
+        },
+        {
+          "Name": "StateLabel",
+          "ClassName": "TextLabel",
+          "Properties": {
+            "Text": "Next round in",
+            "Position": {
+              "UDim2": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  8
+                ]
+              ]
+            },
+            "Size": {
+              "UDim2": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  28
+                ]
+              ]
+            },
+            "FontFace": {
+              "family": "rbxasset://fonts/families/GothamSSm.json",
+              "weight": "Medium",
+              "style": "Normal"
+            },
+            "TextColor3": [
+              1,
+              1,
+              1
+            ],
+            "TextScaled": true,
+            "BackgroundTransparency": 1.0,
+            "TextXAlignment": "Center"
+          }
+        },
+        {
+          "Name": "TimerLabel",
+          "ClassName": "TextLabel",
+          "Properties": {
+            "Text": "0:00",
+            "Position": {
+              "UDim2": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  36
+                ]
+              ]
+            },
+            "Size": {
+              "UDim2": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  36
+                ]
+              ]
+            },
+            "FontFace": {
+              "family": "rbxasset://fonts/families/GothamSSm.json",
+              "weight": "Bold",
+              "style": "Normal"
+            },
+            "TextColor3": [
+              1.0,
+              0.77,
+              0.16
+            ],
+            "TextScaled": true,
+            "BackgroundTransparency": 1.0,
+            "TextXAlignment": "Center"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CoinsPanel",
+      "ClassName": "Frame",
+      "Properties": {
+        "Position": {
+          "UDim2": [
+            [
+              0,
+              16
+            ],
+            [
+              0,
+              16
+            ]
+          ]
+        },
+        "Size": {
+          "UDim2": [
+            [
+              0,
+              220
+            ],
+            [
+              0,
+              64
+            ]
+          ]
+        },
+        "BackgroundColor3": [
+          0.09,
+          0.1,
+          0.14
+        ],
+        "BackgroundTransparency": 0.15
+      },
+      "Children": [
+        {
+          "Name": "UICorner",
+          "ClassName": "UICorner",
+          "Properties": {
+            "CornerRadius": {
+              "UDim": [
+                0,
+                14
+              ]
+            }
+          }
+        },
+        {
+          "Name": "UIStroke",
+          "ClassName": "UIStroke",
+          "Properties": {
+            "Color": [
+              1.0,
+              0.77,
+              0.16
+            ],
+            "Thickness": 2,
+            "ApplyStrokeMode": "Border"
+          }
+        },
+        {
+          "Name": "CoinIcon",
+          "ClassName": "TextLabel",
+          "Properties": {
+            "Text": "●",
+            "Position": {
+              "UDim2": [
+                [
+                  0,
+                  10
+                ],
+                [
+                  0,
+                  8
+                ]
+              ]
+            },
+            "Size": {
+              "UDim2": [
+                [
+                  0,
+                  44
+                ],
+                [
+                  0,
+                  48
+                ]
+              ]
+            },
+            "FontFace": {
+              "family": "rbxasset://fonts/families/GothamSSm.json",
+              "weight": "Bold",
+              "style": "Normal"
+            },
+            "TextColor3": [
+              1.0,
+              0.77,
+              0.16
+            ],
+            "TextScaled": true,
+            "BackgroundTransparency": 1.0,
+            "TextXAlignment": "Center"
+          }
+        },
+        {
+          "Name": "CoinsLabel",
+          "ClassName": "TextLabel",
+          "Properties": {
+            "Text": "...",
+            "Position": {
+              "UDim2": [
+                [
+                  0,
+                  60
+                ],
+                [
+                  0,
+                  10
+                ]
+              ]
+            },
+            "Size": {
+              "UDim2": [
+                [
+                  1,
+                  -72
+                ],
+                [
+                  0,
+                  44
+                ]
+              ]
+            },
+            "FontFace": {
+              "family": "rbxasset://fonts/families/GothamSSm.json",
+              "weight": "Bold",
+              "style": "Normal"
+            },
+            "TextColor3": [
+              1.0,
+              0.77,
+              0.16
+            ],
+            "TextScaled": true,
+            "BackgroundTransparency": 1.0,
+            "TextXAlignment": "Left"
+          }
+        },
+        {
+          "Name": "RoundLabel",
+          "ClassName": "TextLabel",
+          "Properties": {
+            "Text": "+0 this round",
+            "Position": {
+              "UDim2": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  6
+                ]
+              ]
+            },
+            "Size": {
+              "UDim2": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  26
+                ]
+              ]
+            },
+            "FontFace": {
+              "family": "rbxasset://fonts/families/GothamSSm.json",
+              "weight": "Medium",
+              "style": "Normal"
+            },
+            "TextColor3": [
+              1,
+              1,
+              1
+            ],
+            "TextScaled": true,
+            "BackgroundTransparency": 1.0,
+            "TextXAlignment": "Center",
+            "Visible": false
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ShopButton",
+      "ClassName": "TextButton",
+      "Properties": {
+        "Text": "SHOP",
+        "Position": {
+          "UDim2": [
+            [
+              0,
+              16
+            ],
+            [
+              0.5,
+              0
+            ]
+          ]
+        },
+        "Size": {
+          "UDim2": [
+            [
+              0,
+              120
+            ],
+            [
+              0,
+              56
+            ]
+          ]
+        },
+        "FontFace": {
+          "family": "rbxasset://fonts/families/GothamSSm.json",
+          "weight": "Bold",
+          "style": "Normal"
+        },
+        "TextColor3": [
+          1,
+          1,
+          1
+        ],
+        "TextScaled": true,
+        "BackgroundColor3": [
+          0.95,
+          0.55,
+          0.15
+        ],
+        "AutoButtonColor": true,
+        "AnchorPoint": [
+          0,
+          0.5
+        ]
+      },
+      "Children": [
+        {
+          "Name": "UICorner",
+          "ClassName": "UICorner",
+          "Properties": {
+            "CornerRadius": {
+              "UDim": [
+                0,
+                10
+              ]
+            }
+          }
+        },
+        {
+          "Name": "UIPadding",
+          "ClassName": "UIPadding",
+          "Properties": {
+            "PaddingTop": {
+              "UDim": [
+                0.15,
+                0
+              ]
+            },
+            "PaddingBottom": {
+              "UDim": [
+                0.15,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "Name": "UIStroke",
+          "ClassName": "UIStroke",
+          "Properties": {
+            "Color": [
+              1,
+              1,
+              1
+            ],
+            "Thickness": 2,
+            "ApplyStrokeMode": "Border"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Shop",
+      "ClassName": "Frame",
+      "Properties": {
+        "AnchorPoint": [
+          0.5,
+          0.5
+        ],
+        "Position": {
+          "UDim2": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0.5,
+              0
+            ]
+          ]
+        },
+        "Size": {
+          "UDim2": [
+            [
+              0,
+              520
+            ],
+            [
+              0,
+              380
+            ]
+          ]
+        },
+        "BackgroundColor3": [
+          0.09,
+          0.1,
+          0.14
+        ],
+        "Visible": false
+      },
+      "Children": [
+        {
+          "Name": "UICorner",
+          "ClassName": "UICorner",
+          "Properties": {
+            "CornerRadius": {
+              "UDim": [
+                0,
+                18
+              ]
+            }
+          }
+        },
+        {
+          "Name": "UIStroke",
+          "ClassName": "UIStroke",
+          "Properties": {
+            "Color": [
+              1.0,
+              0.77,
+              0.16
+            ],
+            "Thickness": 2,
+            "ApplyStrokeMode": "Border"
+          }
+        },
+        {
+          "Name": "Title",
+          "ClassName": "TextLabel",
+          "Properties": {
+            "Text": "Shop",
+            "Position": {
+              "UDim2": [
+                [
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  14
+                ]
+              ]
+            },
+            "Size": {
+              "UDim2": [
+                [
+                  1,
+                  -100
+                ],
+                [
+                  0,
+                  44
+                ]
+              ]
+            },
+            "FontFace": {
+              "family": "rbxasset://fonts/families/GothamSSm.json",
+              "weight": "Bold",
+              "style": "Normal"
+            },
+            "TextColor3": [
+              1.0,
+              0.77,
+              0.16
+            ],
+            "TextScaled": true,
+            "BackgroundTransparency": 1.0,
+            "TextXAlignment": "Left"
+          }
+        },
+        {
+          "Name": "CloseButton",
+          "ClassName": "TextButton",
+          "Properties": {
+            "Text": "X",
+            "Position": {
+              "UDim2": [
+                [
+                  1,
+                  -14
+                ],
+                [
+                  0,
+                  14
+                ]
+              ]
+            },
+            "Size": {
+              "UDim2": [
+                [
+                  0,
+                  44
+                ],
+                [
+                  0,
+                  44
+                ]
+              ]
+            },
+            "FontFace": {
+              "family": "rbxasset://fonts/families/GothamSSm.json",
+              "weight": "Bold",
+              "style": "Normal"
+            },
+            "TextColor3": [
+              1,
+              1,
+              1
+            ],
+            "TextScaled": true,
+            "BackgroundColor3": [
+              0.8,
+              0.25,
+              0.25
+            ],
+            "AutoButtonColor": true,
+            "AnchorPoint": [
+              1,
+              0
+            ]
+          },
+          "Children": [
+            {
+              "Name": "UICorner",
+              "ClassName": "UICorner",
+              "Properties": {
+                "CornerRadius": {
+                  "UDim": [
+                    0,
+                    10
+                  ]
+                }
+              }
+            },
+            {
+              "Name": "UIPadding",
+              "ClassName": "UIPadding",
+              "Properties": {
+                "PaddingTop": {
+                  "UDim": [
+                    0.15,
+                    0
+                  ]
+                },
+                "PaddingBottom": {
+                  "UDim": [
+                    0.15,
+                    0
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "Name": "Items",
+          "ClassName": "Frame",
+          "Properties": {
+            "Position": {
+              "UDim2": [
+                [
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  72
+                ]
+              ]
+            },
+            "Size": {
+              "UDim2": [
+                [
+                  1,
+                  -40
+                ],
+                [
+                  1,
+                  -92
+                ]
+              ]
+            },
+            "BackgroundTransparency": 1.0
+          },
+          "Children": [
+            {
+              "Name": "UIListLayout",
+              "ClassName": "UIListLayout",
+              "Properties": {
+                "Padding": {
+                  "UDim": [
+                    0,
+                    10
+                  ]
+                },
+                "SortOrder": "LayoutOrder"
+              }
+            },
+            {
+              "Name": "SpeedBoots",
+              "ClassName": "Frame",
+              "Properties": {
+                "Size": {
+                  "UDim2": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      84
+                    ]
+                  ]
+                },
+                "BackgroundColor3": [
+                  0.15,
+                  0.16,
+                  0.22
+                ],
+                "LayoutOrder": 1,
+                "Attributes": {
+                  "ItemId": {
+                    "String": "SpeedBoots"
+                  }
+                }
+              },
+              "Children": [
+                {
+                  "Name": "UICorner",
+                  "ClassName": "UICorner",
+                  "Properties": {
+                    "CornerRadius": {
+                      "UDim": [
+                        0,
+                        10
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Name": "NameLabel",
+                  "ClassName": "TextLabel",
+                  "Properties": {
+                    "Text": "Speed Boots",
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0,
+                          16
+                        ],
+                        [
+                          0,
+                          10
+                        ]
+                      ]
+                    },
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.6,
+                          -16
+                        ],
+                        [
+                          0,
+                          34
+                        ]
+                      ]
+                    },
+                    "FontFace": {
+                      "family": "rbxasset://fonts/families/GothamSSm.json",
+                      "weight": "Bold",
+                      "style": "Normal"
+                    },
+                    "TextColor3": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "TextScaled": true,
+                    "BackgroundTransparency": 1.0,
+                    "TextXAlignment": "Left"
+                  }
+                },
+                {
+                  "Name": "DescLabel",
+                  "ClassName": "TextLabel",
+                  "Properties": {
+                    "Text": "Run faster in every round.",
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0,
+                          16
+                        ],
+                        [
+                          0,
+                          46
+                        ]
+                      ]
+                    },
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.6,
+                          -16
+                        ],
+                        [
+                          0,
+                          26
+                        ]
+                      ]
+                    },
+                    "FontFace": {
+                      "family": "rbxasset://fonts/families/GothamSSm.json",
+                      "weight": "Medium",
+                      "style": "Normal"
+                    },
+                    "TextColor3": [
+                      0.75,
+                      0.78,
+                      0.85
+                    ],
+                    "TextScaled": true,
+                    "BackgroundTransparency": 1.0,
+                    "TextXAlignment": "Left"
+                  }
+                },
+                {
+                  "Name": "BuyButton",
+                  "ClassName": "TextButton",
+                  "Properties": {
+                    "Text": "...",
+                    "Position": {
+                      "UDim2": [
+                        [
+                          1,
+                          -16
+                        ],
+                        [
+                          0.5,
+                          0
+                        ]
+                      ]
+                    },
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.34,
+                          0
+                        ],
+                        [
+                          0,
+                          52
+                        ]
+                      ]
+                    },
+                    "FontFace": {
+                      "family": "rbxasset://fonts/families/GothamSSm.json",
+                      "weight": "Bold",
+                      "style": "Normal"
+                    },
+                    "TextColor3": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "TextScaled": true,
+                    "BackgroundColor3": [
+                      0.24,
+                      0.75,
+                      0.42
+                    ],
+                    "AutoButtonColor": true,
+                    "AnchorPoint": [
+                      1,
+                      0.5
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "Name": "UICorner",
+                      "ClassName": "UICorner",
+                      "Properties": {
+                        "CornerRadius": {
+                          "UDim": [
+                            0,
+                            10
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "Name": "UIPadding",
+                      "ClassName": "UIPadding",
+                      "Properties": {
+                        "PaddingTop": {
+                          "UDim": [
+                            0.15,
+                            0
+                          ]
+                        },
+                        "PaddingBottom": {
+                          "UDim": [
+                            0.15,
+                            0
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Name": "JumpCoil",
+              "ClassName": "Frame",
+              "Properties": {
+                "Size": {
+                  "UDim2": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      84
+                    ]
+                  ]
+                },
+                "BackgroundColor3": [
+                  0.15,
+                  0.16,
+                  0.22
+                ],
+                "LayoutOrder": 2,
+                "Attributes": {
+                  "ItemId": {
+                    "String": "JumpCoil"
+                  }
+                }
+              },
+              "Children": [
+                {
+                  "Name": "UICorner",
+                  "ClassName": "UICorner",
+                  "Properties": {
+                    "CornerRadius": {
+                      "UDim": [
+                        0,
+                        10
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Name": "NameLabel",
+                  "ClassName": "TextLabel",
+                  "Properties": {
+                    "Text": "Jump Coil",
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0,
+                          16
+                        ],
+                        [
+                          0,
+                          10
+                        ]
+                      ]
+                    },
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.6,
+                          -16
+                        ],
+                        [
+                          0,
+                          34
+                        ]
+                      ]
+                    },
+                    "FontFace": {
+                      "family": "rbxasset://fonts/families/GothamSSm.json",
+                      "weight": "Bold",
+                      "style": "Normal"
+                    },
+                    "TextColor3": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "TextScaled": true,
+                    "BackgroundTransparency": 1.0,
+                    "TextXAlignment": "Left"
+                  }
+                },
+                {
+                  "Name": "DescLabel",
+                  "ClassName": "TextLabel",
+                  "Properties": {
+                    "Text": "Jump higher to reach coins first.",
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0,
+                          16
+                        ],
+                        [
+                          0,
+                          46
+                        ]
+                      ]
+                    },
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.6,
+                          -16
+                        ],
+                        [
+                          0,
+                          26
+                        ]
+                      ]
+                    },
+                    "FontFace": {
+                      "family": "rbxasset://fonts/families/GothamSSm.json",
+                      "weight": "Medium",
+                      "style": "Normal"
+                    },
+                    "TextColor3": [
+                      0.75,
+                      0.78,
+                      0.85
+                    ],
+                    "TextScaled": true,
+                    "BackgroundTransparency": 1.0,
+                    "TextXAlignment": "Left"
+                  }
+                },
+                {
+                  "Name": "BuyButton",
+                  "ClassName": "TextButton",
+                  "Properties": {
+                    "Text": "...",
+                    "Position": {
+                      "UDim2": [
+                        [
+                          1,
+                          -16
+                        ],
+                        [
+                          0.5,
+                          0
+                        ]
+                      ]
+                    },
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.34,
+                          0
+                        ],
+                        [
+                          0,
+                          52
+                        ]
+                      ]
+                    },
+                    "FontFace": {
+                      "family": "rbxasset://fonts/families/GothamSSm.json",
+                      "weight": "Bold",
+                      "style": "Normal"
+                    },
+                    "TextColor3": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "TextScaled": true,
+                    "BackgroundColor3": [
+                      0.24,
+                      0.75,
+                      0.42
+                    ],
+                    "AutoButtonColor": true,
+                    "AnchorPoint": [
+                      1,
+                      0.5
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "Name": "UICorner",
+                      "ClassName": "UICorner",
+                      "Properties": {
+                        "CornerRadius": {
+                          "UDim": [
+                            0,
+                            10
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "Name": "UIPadding",
+                      "ClassName": "UIPadding",
+                      "Properties": {
+                        "PaddingTop": {
+                          "UDim": [
+                            0.15,
+                            0
+                          ]
+                        },
+                        "PaddingBottom": {
+                          "UDim": [
+                            0.15,
+                            0
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "Name": "GoldTrail",
+              "ClassName": "Frame",
+              "Properties": {
+                "Size": {
+                  "UDim2": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      84
+                    ]
+                  ]
+                },
+                "BackgroundColor3": [
+                  0.15,
+                  0.16,
+                  0.22
+                ],
+                "LayoutOrder": 3,
+                "Attributes": {
+                  "ItemId": {
+                    "String": "GoldTrail"
+                  }
+                }
+              },
+              "Children": [
+                {
+                  "Name": "UICorner",
+                  "ClassName": "UICorner",
+                  "Properties": {
+                    "CornerRadius": {
+                      "UDim": [
+                        0,
+                        10
+                      ]
+                    }
+                  }
+                },
+                {
+                  "Name": "NameLabel",
+                  "ClassName": "TextLabel",
+                  "Properties": {
+                    "Text": "Gold Trail",
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0,
+                          16
+                        ],
+                        [
+                          0,
+                          10
+                        ]
+                      ]
+                    },
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.6,
+                          -16
+                        ],
+                        [
+                          0,
+                          34
+                        ]
+                      ]
+                    },
+                    "FontFace": {
+                      "family": "rbxasset://fonts/families/GothamSSm.json",
+                      "weight": "Bold",
+                      "style": "Normal"
+                    },
+                    "TextColor3": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "TextScaled": true,
+                    "BackgroundTransparency": 1.0,
+                    "TextXAlignment": "Left"
+                  }
+                },
+                {
+                  "Name": "DescLabel",
+                  "ClassName": "TextLabel",
+                  "Properties": {
+                    "Text": "A shiny trail. Pure style.",
+                    "Position": {
+                      "UDim2": [
+                        [
+                          0,
+                          16
+                        ],
+                        [
+                          0,
+                          46
+                        ]
+                      ]
+                    },
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.6,
+                          -16
+                        ],
+                        [
+                          0,
+                          26
+                        ]
+                      ]
+                    },
+                    "FontFace": {
+                      "family": "rbxasset://fonts/families/GothamSSm.json",
+                      "weight": "Medium",
+                      "style": "Normal"
+                    },
+                    "TextColor3": [
+                      0.75,
+                      0.78,
+                      0.85
+                    ],
+                    "TextScaled": true,
+                    "BackgroundTransparency": 1.0,
+                    "TextXAlignment": "Left"
+                  }
+                },
+                {
+                  "Name": "BuyButton",
+                  "ClassName": "TextButton",
+                  "Properties": {
+                    "Text": "...",
+                    "Position": {
+                      "UDim2": [
+                        [
+                          1,
+                          -16
+                        ],
+                        [
+                          0.5,
+                          0
+                        ]
+                      ]
+                    },
+                    "Size": {
+                      "UDim2": [
+                        [
+                          0.34,
+                          0
+                        ],
+                        [
+                          0,
+                          52
+                        ]
+                      ]
+                    },
+                    "FontFace": {
+                      "family": "rbxasset://fonts/families/GothamSSm.json",
+                      "weight": "Bold",
+                      "style": "Normal"
+                    },
+                    "TextColor3": [
+                      1,
+                      1,
+                      1
+                    ],
+                    "TextScaled": true,
+                    "BackgroundColor3": [
+                      0.24,
+                      0.75,
+                      0.42
+                    ],
+                    "AutoButtonColor": true,
+                    "AnchorPoint": [
+                      1,
+                      0.5
+                    ]
+                  },
+                  "Children": [
+                    {
+                      "Name": "UICorner",
+                      "ClassName": "UICorner",
+                      "Properties": {
+                        "CornerRadius": {
+                          "UDim": [
+                            0,
+                            10
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "Name": "UIPadding",
+                      "ClassName": "UIPadding",
+                      "Properties": {
+                        "PaddingTop": {
+                          "UDim": [
+                            0.15,
+                            0
+                          ]
+                        },
+                        "PaddingBottom": {
+                          "UDim": [
+                            0.15,
+                            0
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "ResultsBanner",
+      "ClassName": "TextLabel",
+      "Properties": {
+        "Text": "Round over",
+        "Position": {
+          "UDim2": [
+            [
+              0.5,
+              0
+            ],
+            [
+              0,
+              104
+            ]
+          ]
+        },
+        "Size": {
+          "UDim2": [
+            [
+              0,
+              520
+            ],
+            [
+              0,
+              56
+            ]
+          ]
+        },
+        "FontFace": {
+          "family": "rbxasset://fonts/families/GothamSSm.json",
+          "weight": "Bold",
+          "style": "Normal"
+        },
+        "TextColor3": [
+          1.0,
+          0.77,
+          0.16
+        ],
+        "TextScaled": true,
+        "BackgroundTransparency": 0.2,
+        "TextXAlignment": "Center",
+        "AnchorPoint": [
+          0.5,
+          0
+        ],
+        "BackgroundColor3": [
+          0.09,
+          0.1,
+          0.14
+        ],
+        "Visible": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - python: "3.10"
+            mcp: "mcp>=1.2,<2"
+          - python: "3.13"
+            mcp: "mcp>=2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install StyLua
+        run: npm install -g @johnnymorganz/stylua-bin@2.6.0
+      - name: Install Python packages
+        run: pip install "${{ matrix.mcp }}" pytest "tomli>=2.0; python_version < '3.11'"
+      - name: Tests
+        run: python -m pytest -q mcp/tests tests
+
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate plugin and marketplace
+        run: npx --yes @anthropic-ai/claude-code plugin validate .
+
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Rokit (official installer)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.sh | bash
+          echo "$HOME/.rokit/bin" >> "$GITHUB_PATH"
+      - name: Install the tools pinned in rokit.toml
+        working-directory: examples/demo-game
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          rokit authenticate github --token "$GITHUB_TOKEN"
+          rokit install --no-trust-check
+      - name: Build, format-check and lint each example
+        run: |
+          for d in demo-game fps-movement vehicle-starter; do
+            echo "::group::$d"
+            (cd "examples/$d" && rojo build -o "/tmp/$d.rbxlx" && stylua --check src && selene src)
+            echo "::endgroup::"
+          done
+      - name: Release gate on each example
+        run: |
+          pip install "mcp>=1.2"
+          for d in demo-game fps-movement vehicle-starter; do
+            python scripts/devkit_report.py "examples/$d" --out "/tmp/$d-report.md"
+          done
