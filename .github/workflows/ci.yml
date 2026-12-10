@@ -50,9 +50,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Install Rokit (official installer)
+      - name: Install Rokit (official installer, pinned)
+        env:
+          GITHUB_PAT: ${{ github.token }} # avoids GitHub's rate limit for unauthenticated API calls
         run: |
-          curl -sSf https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.sh | bash
+          curl -sSf https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.sh | bash -s -- 1.2.0
           echo "$HOME/.rokit/bin" >> "$GITHUB_PATH"
       - name: Install the tools pinned in rokit.toml
         working-directory: examples/demo-game
