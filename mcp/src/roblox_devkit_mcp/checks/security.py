@@ -46,6 +46,14 @@ BACKDOOR_RULES = [
      "getfenv/setfenv tampers with environments and disables Luau optimizations.", "Remove it."),
 ]
 WEBHOOK = re.compile(r"discord(app)?\.com/api/webhooks", re.I)
+YIELD = re.compile(r"\b(task\.wait|wait)\s*\(|:\s*\w+Async\s*\(|:\s*WaitForChild\s*\(|:\s*InvokeClient\s*\(")
+GRANT = re.compile(r"(:\s*(Set|Update|Increment)Async|\.Value\s*[+\-]?=|\+=|-=|Clone\(\)|:\s*Add\w*\s*\(|"
+                   r"\.Owned\w*\s*\[|\bgrant\w*\s*\(|\bgive\w*\s*\()", re.I)
+LOCK_HINT = re.compile(r"\b(busy|processing|inProgress|pending|locked|lock|debounce|mutex)\b|\[\s*\w+\s*\]\s*=\s*true",
+                       re.I)
+HTTP_CALL = re.compile(r":\s*(GetAsync|PostAsync|RequestAsync)\s*\(")
+DISTANCE_HINT = re.compile(r"Magnitude|DistanceFromCharacter|GetPartsInPart|GetPartBoundsInRadius|Raycast|"
+                           r"PickupRange|MaxRange|range", re.I)
 
 
 def _finding(script: Script, line: int, severity: str, rule: str, message: str, fix: str) -> Finding:
@@ -112,6 +120,30 @@ def _audit_handler(script: Script, remote: str, line: int, func, kind: str, out:
                             "can dupe rewards or lag the server.",
                             "Track the last call time per player (os.clock()) and ignore calls that come too fast."))
 
+    grant = GRANT.search(body)
+    first_yield = YIELD.search(body)
+    if grant and first_yield and first_yield.start() < grant.start() and not LOCK_HINT.search(body):
+        out.append(_finding(script, line_of(script.code, func.start + first_yield.start()), "warning",
+                            "yield-before-grant",
+                            f"{kind} '{name}' waits ({first_yield.group(0).strip()}...) before it grants or saves. "
+                            "A player can fire it again while the first call is waiting, so both calls pass the "
+                            "same checks and the reward is given twice (a dupe).",
+                            "Mark the player as busy before the first wait (busy[player] = true) and clear it "
+                            "when done, or do every check and the grant without yielding in between."))
+
+    for m in HTTP_CALL.finditer(body):
+        args = body[m.end():m.end() + 200].split("\n")[0]
+        used = [p for p in client_params if re.search(r"\b" + re.escape(p) + r"\b", args)]
+        if used:
+            out.append(_finding(script, line_of(script.code, func.start + m.start()), "error",
+                                "client-controlled-http",
+                                f"{kind} '{name}' passes the client-sent '{used[0]}' into HttpService:{m.group(1)}. "
+                                "A client can make your server call any URL or send any body, using your "
+                                "game's HTTP quota and anything the request carries.",
+                                "Build URLs and bodies on the server from fixed values; accept only an id or "
+                                "choice from the client and look it up."))
+            break
+
     if DANGEROUS_REMOTE_NAME.search(name) and not PERMISSION_HINT.search(body):
         out.append(_finding(script, line, "error", "remote-missing-permission",
                             f"Remote '{name}' looks like a privileged action but its handler never checks who's "
@@ -145,6 +177,7 @@ def _audit_script(script: Script, out: List[Finding]) -> None:
                                 "Use a RemoteEvent and let the client reply with another event, with a timeout."))
         _audit_purchases(script, out)
         _audit_datastores(script, out)
+        _audit_server_trust(script, out)
         for m in re.finditer(r"\.Name\s*==\s*\"", code):
             ctx = script.source[max(0, m.start() - 200):m.end() + 200]
             if re.search(r"admin|owner|mod|ban|kick|permission", ctx, re.I):
@@ -162,6 +195,42 @@ def _audit_script(script: Script, out: List[Finding]) -> None:
                                     "trusts it, exploiters can change it.",
                                     "Send only what the player chose (an item id, a target) and let the server "
                                     "look up the numbers."))
+
+
+def _audit_server_trust(script: Script, out: List[Finding]) -> None:
+    """Server code that trusts data or physics the client controls."""
+    code = script.code
+    if re.search(r":\s*GetJoinData\s*\(", code) and "TeleportData" in code:
+        m = re.search(r"TeleportData", code)
+        out.append(_finding(script, line_of(code, m.start()), "warning", "teleport-data-trust",
+                            "The server reads TeleportData from GetJoinData(). That data travels through the "
+                            "player's client during the teleport, so an exploiter can change it (rank, coins, "
+                            "unlocked items).",
+                            "Only use TeleportData for harmless things like a spawn choice. Pass anything that "
+                            "matters through MemoryStoreService or DataStores keyed by UserId, or sign it."))
+
+    for m in re.finditer(r"\.\s*Touched\s*:\s*Connect\s*\(\s*function\b", code):
+        func = function_at(code, m.start() + m.group(0).index("function"))
+        if not func:
+            continue
+        hurt = re.search(r"TakeDamage\s*\(|\.Health\s*=|\.Health\s*-=|BreakJoints\s*\(", func.body)
+        if hurt and not DISTANCE_HINT.search(func.body):
+            out.append(_finding(script, line_of(code, func.start + hurt.start()), "warning",
+                                "touch-damage-unchecked",
+                                "Damage is dealt from a Touched event with no distance check. Characters are "
+                                "simulated by their own client, so exploiters can fire touches from anywhere "
+                                "(kill auras, hitting players across the map).",
+                                "Check the distance between the attacker and the target on the server (and a "
+                                "cooldown) before applying damage, or use server-side hit detection."))
+
+    for m in re.finditer(r":\s*SetNetworkOwner\s*\(\s*([A-Za-z_][\w.]*)\s*\)", code):
+        if m.group(1) == "nil":
+            continue
+        out.append(_finding(script, line_of(code, m.start()), "info", "client-network-ownership",
+                            f"A player ({m.group(1)}) is given network ownership of a part. Their client now "
+                            "decides its position and velocity, and exploiters can teleport or fling it.",
+                            "Fine for vehicles and things the player controls. Never use that part's position "
+                            "or speed for scoring, damage, win conditions or anti-cheat without a server check."))
 
 
 def _audit_purchases(script: Script, out: List[Finding]) -> None:

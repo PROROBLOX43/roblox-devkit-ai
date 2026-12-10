@@ -41,6 +41,7 @@ Before large edits on disk, take a restore point: `project_snapshot` (action `cr
 | The place open in Studio: hierarchy, scripts, properties, run Luau, playtest, console, screenshots | **Roblox Studio MCP** (built into Studio) |
 | Modelling, materials, UVs, renders, export | **Blender MCP** (Blender Lab add-on) |
 | Files on disk (Rojo projects, .rbxlx, exported models), audits, budgets, snapshots, release gate | **DevKit MCP** (`roblox-devkit`) |
+| Auditing a game that only exists in Studio | `studio-audit` skill (Studio scripts → `studio_import` → DevKit checks) |
 | Something fails or a tool is missing | `devkit_doctor` first; it gives the exact fix |
 
 Discover tools before using them: list what the connected servers actually expose and use only those names. Details and safe patterns: [references/studio-mcp.md](references/studio-mcp.md), [references/blender-mcp.md](references/blender-mcp.md).
@@ -53,7 +54,7 @@ Discover tools before using them: list what the connected servers actually expos
 
 ## 5. Quality bar
 
-- Code: follow the `luau-engineer` skill. No invented APIs: if unsure, check the API with Studio's `http_get` docs tool or ReflectionService before using it.
+- Code: follow the `luau-engineer` skill. Call Studio's `get_best_practices` before writing engine code and prefer what it recommends. No invented APIs: if unsure, check with Studio's `http_get` docs tool or ReflectionService.
 - 3D: visible custom assets are modelled in Blender (`blender-assets`). Parts only for collision, triggers, spawns, blockouts or other engine needs. If Blender isn't connected, say so and offer the manual pipeline; never silently substitute a Part build.
 - UI: real ScreenGui instances built in edit mode, responsive, tested on a phone-sized viewport (`ui-designer`).
 - Security: the server decides everything that matters (`network-security`).

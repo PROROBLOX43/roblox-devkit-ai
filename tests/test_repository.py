@@ -19,8 +19,7 @@ REQUIRED_SKILLS = {
     "roblox-dev", "game-architect", "luau-engineer", "blender-assets", "asset-pipeline", "map-builder",
     "ui-designer", "animation-engineer", "combat-systems", "vehicle-systems", "data-persistence",
     "network-security", "performance-audit", "bug-fixer", "playtest", "code-review", "economy-designer",
-    "game-polish", "release-check",
-}
+    "game-polish", "release-check", "studio-audit"}
 AGENT_FIELDS = {"name", "description", "tools", "disallowedTools", "model", "color", "effort", "skills", "maxTurns",
                 "memory", "background", "isolation", "omitClaudeMd"}
 

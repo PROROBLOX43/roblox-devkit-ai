@@ -33,7 +33,7 @@ Check it:
 claude plugin details roblox-devkit-ai@roblox-devkit
 ```
 
-You should see 19 skills, 15 agents, 1 hook and 1 MCP server. Then, inside Claude Code in your game's
+You should see 20 skills, 15 agents, 1 hook and 1 MCP server. Then, inside Claude Code in your game's
 folder, ask: *"run devkit_doctor"*. It checks every piece below and prints the fix for anything missing.
 
 ## Roblox Studio MCP

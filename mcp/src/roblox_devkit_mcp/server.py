@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from . import __version__, externals
-from .checks import assets, deps, doctor, lint, naming, performance, security, snapshot, structure
+from .checks import assets, deps, doctor, lint, naming, performance, security, snapshot, structure, studio
 from .findings import Finding, summarize
 from .project import load_config, load_project
 from .sandbox import SandboxError, devkit_dir, resolve
@@ -304,6 +304,27 @@ def asset_budget_check(path: str, profile: Optional[str] = None, importance: Opt
     result = summarize(findings)
     result.update({"budget": budget, "profile": profile, "importance": importance, "assets": totals})
     return result
+
+
+# ---------------------------------------------------------------- Studio places
+
+@mcp.tool(annotations=_ann(read_only=False))
+def studio_import(scripts: List[Dict[str, Any]], label: str = "studio", replace: bool = False,
+                  path: Optional[str] = None) -> Dict[str, Any]:
+    """Audit a game that lives in Roblox Studio instead of files. Pass scripts read from the open place
+    through the Roblox Studio MCP (the studio-audit skill has the execute_luau snippet), as a list of
+    {"path": ["ServerScriptService", "Shop"], "class": "Script"|"LocalScript"|"ModuleScript",
+    "source": "...", "runContext": "Legacy"|"Server"|"Client" (optional)}.
+    Big games can be sent in batches with the same label (replace=false adds to what's stored; replace=true
+    starts over). Writes only <project>/.devkit/studio/<label>/ and returns the path to pass to
+    remote_security_audit, performance_report, luau_lint or release_validate."""
+    root = _resolve(path)
+    if root.is_file():
+        root = root.parent
+    try:
+        return studio.import_scripts(devkit_dir(root), label, scripts, replace)
+    except studio.ImportError_ as e:
+        raise ToolError(str(e)) from e
 
 
 # ---------------------------------------------------------------- snapshots & release

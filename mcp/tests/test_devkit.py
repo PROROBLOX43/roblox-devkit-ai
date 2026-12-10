@@ -119,6 +119,28 @@ class SecurityTests(unittest.TestCase):
                          "client-sends-sensitive-value", "name-based-permission"):
             self.assertIn(expected, found)
 
+    def test_trust_rules(self):
+        found = [f for f in security.audit(load_project(VULN)) if f.where.endswith("Trust.server.luau")]
+        self.assertTrue({"yield-before-grant", "client-controlled-http", "teleport-data-trust",
+                         "touch-damage-unchecked", "client-network-ownership"} <= rules(found))
+
+    def test_trust_rules_accept_safe_code(self):
+        safe = (
+            'local busy = {}\n'
+            'local store = game:GetService("DataStoreService"):GetDataStore("x")\n'
+            'game.ReplicatedStorage.Claim.OnServerEvent:Connect(function(player)\n'
+            '\tif busy[player] then return end\n\tbusy[player] = true\n'
+            '\tlocal ok = pcall(function() return store:GetAsync("k") end)\n'
+            '\tif ok then player.leaderstats.Coins.Value += 1 end\n\tbusy[player] = nil\nend)\n'
+            'part.Touched:Connect(function(hit)\n'
+            '\tif (hit.Position - part.Position).Magnitude < 8 then hit.Parent.Humanoid:TakeDamage(10) end\nend)\n'
+            'part:SetNetworkOwner(nil)\n')
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "Safe.server.luau").write_text(safe, encoding="utf-8")
+            found = rules(security.audit(load_project(Path(d))))
+            self.assertFalse(found & {"yield-before-grant", "touch-damage-unchecked", "client-network-ownership"},
+                             found)
+
     def test_clean_game_has_no_findings(self):
         self.assertEqual(security.audit(load_project(CLEAN)), [])
 
@@ -139,6 +161,15 @@ class QualityTests(unittest.TestCase):
         self.assertTrue({"unyielding-loop", "heavy-per-frame", "deprecated-api"} <= found)
         self.assertEqual(performance.audit(load_project(CLEAN)), [])
 
+    def test_engine_change_rules(self):
+        found = [f for f in lint.lint(load_project(VULN)) if f.where.endswith("Aim.client.luau")]
+        self.assertEqual(sum(f.rule == "avatar-joint-upgrade" for f in found), 2)  # IsA("Motor6D") + neck.C0
+        self.assertIn("context-action-service", rules(found))
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "Weld.server.luau").write_text('local weld = Instance.new("Weld")\nweld.C0 = CFrame.new()\n',
+                                                    encoding="utf-8")
+            self.assertEqual(lint.lint(load_project(Path(d))), [])
+
     def test_lint(self):
         found = rules(lint.lint(load_project(VULN)))
         self.assertTrue({"module-no-return", "todo-marker", "instance-new-parent", "direct-service-index"} <= found)
@@ -154,9 +185,9 @@ class QualityTests(unittest.TestCase):
 
     def test_analyze(self):
         info = structure.analyze(load_project(VULN))
-        self.assertEqual(info["scripts"]["total"], 7)
+        self.assertEqual(info["scripts"]["total"], 9)
         self.assertIn("DataStoreService", info["services_used"])
-        self.assertEqual(info["datastores"], {"PlayerData": 1})
+        self.assertEqual(info["datastores"], {"PlayerData": 1, "DailyClaims": 1})
         self.assertTrue(info["has_process_receipt"])
 
     def test_naming(self):
@@ -291,10 +322,29 @@ class SandboxAndSnapshotTests(unittest.TestCase):
 class ToolTests(unittest.TestCase):
     """The MCP tool functions themselves, as Claude would call them."""
 
+    def test_studio_import_audits_at_instance_paths(self):
+        trust = (VULN / "src" / "server" / "Trust.server.luau").read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as d, Env(d):
+            first = server.studio_import([{"path": ["ServerScriptService", "Trust"], "class": "Script",
+                                           "source": trust}], label="My Place!", replace=True)
+            self.assertEqual(first["audit_path"], ".devkit/studio/My-Place")
+            second = server.studio_import([{"path": "game.ReplicatedStorage.Mod.Child", "class": "ModuleScript",
+                                            "source": "return 1\n"}], label="My Place!")
+            self.assertEqual(second["stored"], 2)
+            audit = server.remote_security_audit(second["audit_path"])
+            wheres = {f["where"] for f in audit["findings"]}
+            self.assertIn("game.ServerScriptService.Trust", wheres)
+            self.assertIn("yield-before-grant", {f["rule"] for f in audit["findings"]})
+            self.assertEqual(server.project_analyze(second["audit_path"])["scripts"]["total"], 2)
+            with self.assertRaises(Exception):
+                server.studio_import([{"path": ["Workspace", "Part"], "class": "Part", "source": ""}])
+            # Nothing outside .devkit/ was written.
+            self.assertEqual(sorted(p.name for p in Path(d).iterdir()), [".devkit"])
+
     def test_tools_registered_with_annotations(self):
         tools = asyncio.run(server.mcp.list_tools())
         names = {t.name for t in tools}
-        self.assertEqual(len(names), 14)
+        self.assertEqual(len(names), 15)
         self.assertIn("release_validate", names)
         by = {t.name: t for t in tools}
         # mcp 2.x names the field read_only_hint, 1.x readOnlyHint; the wire format is the same.

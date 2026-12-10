@@ -4,10 +4,10 @@
 flowchart TB
   U([You]) --> CC[Claude Code]
   subgraph Plugin[Roblox DevKit AI plugin]
-    SK[19 skills<br/>how to work]
+    SK[20 skills<br/>how to work]
     AG[15 agents<br/>orchestrator + specialists]
     HK[PostToolUse hook<br/>Luau syntax + backdoor check]
-    DK[DevKit MCP server<br/>14 file-based tools]
+    DK[DevKit MCP server<br/>15 tools]
   end
   CC --> SK & AG
   CC -->|Write / Edit .luau| HK

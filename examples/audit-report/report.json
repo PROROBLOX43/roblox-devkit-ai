@@ -4,20 +4,25 @@
     "kind": "rojo",
     "rojo_project": "default.project.json",
     "scripts": {
-      "total": 7,
+      "total": 9,
       "by_class": {
-        "Script": 4,
+        "Script": 5,
         "ModuleScript": 2,
-        "LocalScript": 1
+        "LocalScript": 2
       },
       "by_context": {
-        "server": 4,
+        "server": 5,
         "shared": 2,
-        "client": 1
+        "client": 2
       },
-      "lines": 93
+      "lines": 164
     },
     "largest_scripts": [
+      {
+        "where": "src/server/Trust.server.luau",
+        "lines": 54,
+        "class": "Script"
+      },
       {
         "where": "src/server/Data.server.luau",
         "lines": 23,
@@ -27,6 +32,11 @@
         "where": "src/server/Loop.server.luau",
         "lines": 19,
         "class": "Script"
+      },
+      {
+        "where": "src/client/Aim.client.luau",
+        "lines": 17,
+        "class": "LocalScript"
       },
       {
         "where": "src/server/Admin.server.luau",
@@ -47,21 +57,20 @@
         "where": "src/shared/Util.luau",
         "lines": 9,
         "class": "ModuleScript"
-      },
-      {
-        "where": "src/shared/Config.luau",
-        "lines": 4,
-        "class": "ModuleScript"
       }
     ],
     "services_used": {
-      "ReplicatedStorage": 4,
-      "DataStoreService": 1,
+      "ReplicatedStorage": 5,
+      "DataStoreService": 2,
+      "Players": 2,
       "MarketplaceService": 1,
-      "RunService": 1
+      "RunService": 1,
+      "HttpService": 1,
+      "ContextActionService": 1
     },
     "datastores": {
-      "PlayerData": 1
+      "PlayerData": 1,
+      "DailyClaims": 1
     },
     "remotes_created_in_code": 1,
     "require_calls": 3,
@@ -144,6 +153,15 @@
       },
       {
         "severity": "error",
+        "rule": "client-controlled-http",
+        "message": "RemoteEvent 'FetchProfile' passes the client-sent 'url' into HttpService:GetAsync. A client can make your server call any URL or send any body, using your game's HTTP quota and anything the request carries.",
+        "where": "src/server/Trust.server.luau",
+        "line": 27,
+        "snippet": "local body = HttpService:GetAsync(url)",
+        "fix": "Build URLs and bodies on the server from fixed values; accept only an id or choice from the client and look it up."
+      },
+      {
+        "severity": "error",
         "rule": "unyielding-loop",
         "message": "Infinite loop without a yield or exit. This freezes the script (and the client or server) as soon as it runs.",
         "where": "src/server/Loop.server.luau",
@@ -168,13 +186,13 @@
       },
       "lint": {
         "error": 1,
-        "warning": 1,
-        "info": 5
+        "warning": 3,
+        "info": 6
       },
       "security": {
-        "error": 6,
-        "warning": 10,
-        "info": 0
+        "error": 7,
+        "warning": 14,
+        "info": 1
       },
       "performance": {
         "error": 1,
@@ -239,8 +257,8 @@
       "lint": {
         "counts": {
           "error": 1,
-          "warning": 1,
-          "info": 5
+          "warning": 3,
+          "info": 6
         },
         "findings": [
           {
@@ -252,12 +270,39 @@
           },
           {
             "severity": "warning",
+            "rule": "avatar-joint-upgrade",
+            "message": "Looks for Motor6D joints. From 18 February 2027 R15 avatars have AnimationConstraint joints, so this finds nothing on them.",
+            "where": "src/client/Aim.client.luau",
+            "line": 9,
+            "snippet": "if joint:IsA(\"Motor6D\") then",
+            "fix": "Find character joints by class AnimationConstraint (or by name) as well as Motor6D."
+          },
+          {
+            "severity": "warning",
+            "rule": "avatar-joint-upgrade",
+            "message": "Writes a character joint's C0. From 18 February 2027 every R15 avatar uses AnimationConstraint joints instead of Motor6Ds, and writing C0/C1 on them errors.",
+            "where": "src/client/Aim.client.luau",
+            "line": 15,
+            "snippet": "neck.C0 = CFrame.Angles(0, math.rad(20), 0)",
+            "fix": "Set joint.Transform = offset * joint.Transform in a client RunService.PreSimulation handler, or use IKControl for look-at. Test with StarterPlayer.AvatarJointUpgrade enabled."
+          },
+          {
+            "severity": "warning",
             "rule": "instance-new-parent",
             "message": "Instance.new(class, parent) parents before properties are set, which replicates every property change.",
             "where": "src/server/Loop.server.luau",
             "line": 5,
             "snippet": "local part = Instance.new(\"Part\", workspace)",
             "fix": "Create the instance, set its properties, then set .Parent last."
+          },
+          {
+            "severity": "info",
+            "rule": "context-action-service",
+            "message": "ContextActionService is being sunset; Roblox's default player scripts now use the Input Action System.",
+            "where": "src/client/Aim.client.luau",
+            "line": 14,
+            "snippet": "ContextActionService:BindAction(\"Aim\", function()",
+            "fix": "For new code, use InputContext / InputAction / InputBinding (one binding per device)."
           },
           {
             "severity": "info",
@@ -307,9 +352,9 @@
       },
       "security": {
         "counts": {
-          "error": 6,
-          "warning": 10,
-          "info": 0
+          "error": 7,
+          "warning": 14,
+          "info": 1
         },
         "findings": [
           {
@@ -365,6 +410,15 @@
             "line": 10,
             "snippet": "coins.Value -= price",
             "fix": "Compute 'price' on the server (price tables, weapon stats) and only accept an id or choice from the client."
+          },
+          {
+            "severity": "error",
+            "rule": "client-controlled-http",
+            "message": "RemoteEvent 'FetchProfile' passes the client-sent 'url' into HttpService:GetAsync. A client can make your server call any URL or send any body, using your game's HTTP quota and anything the request carries.",
+            "where": "src/server/Trust.server.luau",
+            "line": 27,
+            "snippet": "local body = HttpService:GetAsync(url)",
+            "fix": "Build URLs and bodies on the server from fixed values; accept only an id or choice from the client and look it up."
           },
           {
             "severity": "warning",
@@ -455,6 +509,51 @@
             "line": 8,
             "snippet": "buyItem.OnServerEvent:Connect(function(player, itemId, price)",
             "fix": "Check each argument with typeof()/math.clamp/allow-lists before using it, or wrap the remote with a validator such as RemoteGuard."
+          },
+          {
+            "severity": "warning",
+            "rule": "yield-before-grant",
+            "message": "RemoteEvent 'ClaimDaily' waits (:GetAsync(...) before it grants or saves. A player can fire it again while the first call is waiting, so both calls pass the same checks and the reward is given twice (a dupe).",
+            "where": "src/server/Trust.server.luau",
+            "line": 12,
+            "snippet": "return claims:GetAsync(tostring(player.UserId))",
+            "fix": "Mark the player as busy before the first wait (busy[player] = true) and clear it when done, or do every check and the grant without yielding in between."
+          },
+          {
+            "severity": "warning",
+            "rule": "datastore-race",
+            "message": "Player data is read with GetAsync and written with SetAsync with no session lock. Joining a second server quickly can duplicate items or roll back progress.",
+            "where": "src/server/Trust.server.luau",
+            "line": 17,
+            "snippet": "claims:SetAsync(tostring(player.UserId), os.time())",
+            "fix": "Use UpdateAsync with a session lock (e.g. SafeStore or ProfileStore)."
+          },
+          {
+            "severity": "warning",
+            "rule": "teleport-data-trust",
+            "message": "The server reads TeleportData from GetJoinData(). That data travels through the player's client during the teleport, so an exploiter can change it (rank, coins, unlocked items).",
+            "where": "src/server/Trust.server.luau",
+            "line": 34,
+            "snippet": "local data = joinData.TeleportData",
+            "fix": "Only use TeleportData for harmless things like a spawn choice. Pass anything that matters through MemoryStoreService or DataStores keyed by UserId, or sign it."
+          },
+          {
+            "severity": "warning",
+            "rule": "touch-damage-unchecked",
+            "message": "Damage is dealt from a Touched event with no distance check. Characters are simulated by their own client, so exploiters can fire touches from anywhere (kill auras, hitting players across the map).",
+            "where": "src/server/Trust.server.luau",
+            "line": 45,
+            "snippet": "humanoid:TakeDamage(25)",
+            "fix": "Check the distance between the attacker and the target on the server (and a cooldown) before applying damage, or use server-side hit detection."
+          },
+          {
+            "severity": "info",
+            "rule": "client-network-ownership",
+            "message": "A player (player) is given network ownership of a part. Their client now decides its position and velocity, and exploiters can teleport or fling it.",
+            "where": "src/server/Trust.server.luau",
+            "line": 52,
+            "snippet": "ball:SetNetworkOwner(player)",
+            "fix": "Fine for vehicles and things the player controls. Never use that part's position or speed for scoring, damage, win conditions or anti-cheat without a server check."
           }
         ]
       },
@@ -576,9 +675,9 @@
   },
   "security": {
     "counts": {
-      "error": 6,
-      "warning": 10,
-      "info": 0
+      "error": 7,
+      "warning": 14,
+      "info": 1
     },
     "findings": [
       {
@@ -634,6 +733,15 @@
         "line": 10,
         "snippet": "coins.Value -= price",
         "fix": "Compute 'price' on the server (price tables, weapon stats) and only accept an id or choice from the client."
+      },
+      {
+        "severity": "error",
+        "rule": "client-controlled-http",
+        "message": "RemoteEvent 'FetchProfile' passes the client-sent 'url' into HttpService:GetAsync. A client can make your server call any URL or send any body, using your game's HTTP quota and anything the request carries.",
+        "where": "src/server/Trust.server.luau",
+        "line": 27,
+        "snippet": "local body = HttpService:GetAsync(url)",
+        "fix": "Build URLs and bodies on the server from fixed values; accept only an id or choice from the client and look it up."
       },
       {
         "severity": "warning",
@@ -724,6 +832,51 @@
         "line": 8,
         "snippet": "buyItem.OnServerEvent:Connect(function(player, itemId, price)",
         "fix": "Check each argument with typeof()/math.clamp/allow-lists before using it, or wrap the remote with a validator such as RemoteGuard."
+      },
+      {
+        "severity": "warning",
+        "rule": "yield-before-grant",
+        "message": "RemoteEvent 'ClaimDaily' waits (:GetAsync(...) before it grants or saves. A player can fire it again while the first call is waiting, so both calls pass the same checks and the reward is given twice (a dupe).",
+        "where": "src/server/Trust.server.luau",
+        "line": 12,
+        "snippet": "return claims:GetAsync(tostring(player.UserId))",
+        "fix": "Mark the player as busy before the first wait (busy[player] = true) and clear it when done, or do every check and the grant without yielding in between."
+      },
+      {
+        "severity": "warning",
+        "rule": "datastore-race",
+        "message": "Player data is read with GetAsync and written with SetAsync with no session lock. Joining a second server quickly can duplicate items or roll back progress.",
+        "where": "src/server/Trust.server.luau",
+        "line": 17,
+        "snippet": "claims:SetAsync(tostring(player.UserId), os.time())",
+        "fix": "Use UpdateAsync with a session lock (e.g. SafeStore or ProfileStore)."
+      },
+      {
+        "severity": "warning",
+        "rule": "teleport-data-trust",
+        "message": "The server reads TeleportData from GetJoinData(). That data travels through the player's client during the teleport, so an exploiter can change it (rank, coins, unlocked items).",
+        "where": "src/server/Trust.server.luau",
+        "line": 34,
+        "snippet": "local data = joinData.TeleportData",
+        "fix": "Only use TeleportData for harmless things like a spawn choice. Pass anything that matters through MemoryStoreService or DataStores keyed by UserId, or sign it."
+      },
+      {
+        "severity": "warning",
+        "rule": "touch-damage-unchecked",
+        "message": "Damage is dealt from a Touched event with no distance check. Characters are simulated by their own client, so exploiters can fire touches from anywhere (kill auras, hitting players across the map).",
+        "where": "src/server/Trust.server.luau",
+        "line": 45,
+        "snippet": "humanoid:TakeDamage(25)",
+        "fix": "Check the distance between the attacker and the target on the server (and a cooldown) before applying damage, or use server-side hit detection."
+      },
+      {
+        "severity": "info",
+        "rule": "client-network-ownership",
+        "message": "A player (player) is given network ownership of a part. Their client now decides its position and velocity, and exploiters can teleport or fling it.",
+        "where": "src/server/Trust.server.luau",
+        "line": 52,
+        "snippet": "ball:SetNetworkOwner(player)",
+        "fix": "Fine for vehicles and things the player controls. Never use that part's position or speed for scoring, damage, win conditions or anti-cheat without a server check."
       }
     ],
     "disclaimer": "Static heuristics. Review each finding; no tool can prove a game is exploit-proof."

@@ -1,8 +1,8 @@
 # Roblox Studio MCP: reference
 
 The Studio MCP server is built into Roblox Studio (it replaced the old standalone `studio-rust-mcp-server`).
-Tool names below are from Roblox's documentation at the time of writing (create.roblox.com/docs/studio/mcp).
-**Always check the live tool list first**; names and parameters can change between Studio versions.
+Tool names below were checked against a live Studio connection on 2026-12-10.
+**Always check the live tool list first**; names and parameters change between Studio versions.
 
 ## Enable and connect
 
@@ -16,16 +16,24 @@ Tool names below are from Roblox's documentation at the time of writing (create.
 | Job | Tools |
 |---|---|
 | Pick the session | `list_roblox_studios` (name, studio id, place id) → pass `studio_id` everywhere |
+| Open / switch places | `list_place` (recent, local files, your experiences, templates; only from the start page), `open_place` (place id or a local `.rbxl`/`.rbxlx` path), `close_place`. Opening replaces what that Studio has open: the user must save first and agree |
 | State | `get_studio_state` (play state, available datamodel types) |
+| Current Roblox guidance | `get_best_practices` (which APIs to use and what they replace), `list_roblox_skills` / `get_roblox_skill` (Roblox's step-by-step guides) |
 | Read code | `script_search` (≤10 by name), `script_grep` (≤50 matches), `script_read` (whole or line range) |
 | Edit code | `multi_edit` (several edits, creates the script if missing; needs `datamodel_type`) |
 | Explore instances | `search_game_tree` (filters, depth), `inspect_instance` (properties, attributes, children) |
 | Anything else | `execute_luau` (Edit / Client / Server datamodel) |
-| Playtest | `start_stop_play`, `get_console_output`, `screen_capture` (image, or video while playing) |
+| Playtest | `start_stop_play`, `get_console_output`, `screen_capture`, `video_capture` |
 | Drive a test player | `character_navigation`, `user_keyboard_input`, `user_mouse_input` |
-| Assets | `search_asset`, `insert_asset` (by id), `upload_image`, `store_image`, `generate_mesh`, `generate_material`, `generate_procedural_model`, `generate_animation`, `generate_avatar`, `wait_job_finished` |
-| Docs | `http_get` (Roblox docs), `skill` (Roblox's own best-practice skills) |
+| Plugins | `list_plugin_guis`, `capture_plugin_gui`, `list_plugin_actions`, `open_plugin` |
+| Assets | `search_asset`, `insert_asset` (by id), `upload_image`, `store_image`, `generate_mesh`, `generate_material`, `generate_texture`, `generate_procedural_model`, `generate_scene`, `segment_mesh`, `generate_animation`, `generate_avatar`, `auto_setup_avatar`, `wait_job_finished` |
+| Cloud | `open_cloud_invoke` (Open Cloud APIs; anything that changes live data needs the user's explicit OK) |
+| Docs | `http_get` (Roblox docs) |
 | Save | `save_place` (never publishes; a never-saved place must be saved manually once) |
+
+## Check current guidance before writing engine code
+
+Roblox replaces APIs often, and model training data lags. Before planning a system or writing Luau that touches engine APIs, call `get_best_practices` (filter with `query` or `area`) and prefer what it lists. At the time of writing it recommends, among others, the Input Action System over `ContextActionService:BindAction`, `UserInputService.PreferredInput` over `TouchEnabled` checks, the Audio API (`AudioPlayer`, `AudioEmitter`) over `Sound`, and Server Authority over `SetNetworkOwner`-based anti-cheat. Never use anything it marks deprecated.
 
 ## Safe patterns
 

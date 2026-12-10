@@ -1,10 +1,12 @@
 """Write a Markdown audit report for a Roblox project using the DevKit checks, without Claude.
 
     python scripts/devkit_report.py path/to/project --out REPORT.md [--json report.json] [--external]
+                                    [--fail-on error|warning|never] [--annotations]
 
 Runs the same code as the MCP tools (project_analyze, release_validate, remote_security_audit,
 performance_report). Read-only: the only files written are the ones you name with --out/--json.
-Exit code 1 when the verdict is NOT READY, so it can gate CI.
+Exit code 1 when any finding reaches --fail-on (default: error, i.e. the verdict is NOT READY), so it
+can gate CI. --annotations prints GitHub Actions workflow commands so findings show on the lines of a PR.
 """
 
 from __future__ import annotations
@@ -39,6 +41,12 @@ def main() -> int:
     parser.add_argument("--json", help="also write the raw tool results as JSON")
     parser.add_argument("--external", action="store_true", help="also run StyLua/Selene if installed")
     parser.add_argument("--title", default=None)
+    parser.add_argument("--fail-on", choices=["error", "warning", "never"], default="error",
+                        help="lowest severity that makes the exit code 1 (default: error)")
+    parser.add_argument("--annotations", action="store_true",
+                        help="print GitHub Actions ::error/::warning lines for findings in files")
+    parser.add_argument("--annotation-prefix", default="",
+                        help="path from the repository root to the project, for annotation file paths")
     args = parser.parse_args()
 
     project = Path(args.project).resolve()
@@ -100,7 +108,39 @@ def main() -> int:
     if args.json:
         Path(args.json).write_text(json.dumps({"analysis": analysis, "release": release, "security": security,
                                                "performance": performance}, indent=2), encoding="utf-8")
-    return 0 if release["verdict"] == "READY" else 1
+
+    findings = {}
+    for section in release["details"].values():
+        for f in section.get("findings", []):
+            findings[(f["rule"], f["where"], f.get("line"))] = f
+    if args.annotations:
+        for f in findings.values():
+            print(annotation(f, project, args.annotation_prefix))
+    severities = {f["severity"] for f in findings.values()}
+    failing = {"error": {"error"}, "warning": {"error", "warning"}, "never": set()}[args.fail_on]
+    return 1 if severities & failing else 0
+
+
+def _escape(text: str) -> str:
+    return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def _escape_prop(text: str) -> str:
+    return _escape(text).replace(":", "%3A").replace(",", "%2C")
+
+
+def annotation(f: dict, project: Path, prefix: str) -> str:
+    """One GitHub Actions workflow command. Findings in a file point at that line; others (place files,
+    instance paths, project-wide notes) become annotations without a location."""
+    level = {"error": "error", "warning": "warning"}.get(f["severity"], "notice")
+    props = [f"title={_escape_prop('DevKit ' + f['rule'])}"]
+    if (project / f["where"]).is_file():
+        path = (Path(prefix) / f["where"]).as_posix() if prefix else f["where"]
+        props.append(f"file={_escape_prop(path)}")
+        if f.get("line"):
+            props.append(f"line={f['line']}")
+    message = f["message"] + (f" Fix: {f['fix']}" if f.get("fix") else "")
+    return f"::{level} {','.join(props)}::{_escape(message)}"
 
 
 if __name__ == "__main__":

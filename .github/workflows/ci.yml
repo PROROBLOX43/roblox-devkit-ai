@@ -74,3 +74,29 @@ jobs:
           for d in demo-game fps-movement vehicle-starter; do
             python scripts/devkit_report.py "examples/$d" --out "/tmp/$d-report.md"
           done
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit the demo game (must pass)
+        id: demo
+        uses: ./
+        with:
+          path: examples/demo-game
+          fail-on: warning
+      - name: Audit the vulnerable fixture (must find problems)
+        id: vulnerable
+        uses: ./
+        with:
+          path: mcp/tests/fixtures/vulnerable-game
+          fail-on: never
+          annotations: "false"
+      - name: Check verdicts
+        env:
+          DEMO: ${{ steps.demo.outputs.verdict }}
+          VULNERABLE: ${{ steps.vulnerable.outputs.verdict }}
+        run: |
+          echo "demo-game: $DEMO, vulnerable-game: $VULNERABLE"
+          test "$DEMO" = "READY"
+          test "$VULNERABLE" = "NOT READY"

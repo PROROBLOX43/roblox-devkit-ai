@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "roblox-devkit-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local MCP tools for Roblox projects: analysis, validation, lint/typecheck, security and performance audits, asset budgets, snapshots and release checks."
 readme = "README.md"
 license = "MIT"
